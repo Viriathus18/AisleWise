@@ -1,0 +1,15 @@
+<header class="site-header">
+  <a class="logo-mark" [routerLink]="homeLink">
+    <div class="logo-icon">🛒</div>
+    <span class="logo-text">Aisle<span>Wise</span></span>
+  </a>
+
+  <button class="icon-btn" type="button" [title]="backTitle" (click)="goBack()">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <div *ngIf="showDivider" class="header-divider"></div>
+  <div *ngIf="title" class="page-title-header">{{ title }}</div>
+</header>

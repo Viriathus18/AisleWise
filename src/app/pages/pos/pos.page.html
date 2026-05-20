@@ -1,0 +1,83 @@
+<div #posroot="" class="angular-page pos-page">
+<div class="grain"></div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+<div class="success-modal">
+<div class="success-icon">✓</div>
+<h3>Upload Complete</h3>
+<p id="successMsg">Your CSV file has been uploaded successfully and is ready for processing.</p>
+<button class="done-btn">Done</button>
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+<div class="logo">
+<div class="logo-icon">🛒</div>
+<div class="logo-wordmark">Aisle<span>Wise</span></div>
+</div>
+<div class="header-badge">POS System</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-eyebrow">Data Import</div>
+<h1 class="hero-title">Upload your<br><em>inventory data</em></h1>
+<p class="hero-sub">Import CSV files to sync products, pricing &amp; stock levels.</p>
+</div>
+
+<!-- CARD -->
+<div class="card">
+<button class="back-btn" title="Go back" type="button" onclick="history.length > 1 ? history.back() : location.hash = '#/home'">←</button>
+
+<div class="card-head">
+<h2>Upload CSV File</h2>
+<p>Drag &amp; drop or click to browse your files</p>
+</div>
+
+<!-- UPLOAD ZONE -->
+<div class="upload-zone" id="uploadZone">
+<input type="file" id="csvFile" accept=".csv">
+<div class="upload-icon-wrap">📤</div>
+<div class="upload-label">Drop your CSV here</div>
+<div class="upload-hint">or click to browse · max 5 MB</div>
+<!-- File pill (shown after selection) -->
+<div class="file-pill" id="filePill">
+<span class="pill-icon">📄</span>
+<span class="pill-name" id="pillName"></span>
+<span class="pill-size" id="pillSize"></span>
+</div>
+</div>
+
+<!-- Error / success inline messages -->
+<div class="msg error" id="errorMsg">
+<span>⚠️</span>
+<span id="errorText"></span>
+</div>
+
+<div class="divider">File requirements</div>
+
+<!-- TIPS -->
+<div class="tips">
+<div class="tip"><strong>Format</strong>CSV only</div>
+<div class="tip"><strong>Max Size</strong>5 MB</div>
+<div class="tip"><strong>Encoding</strong>UTF-8</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- UPLOAD BUTTON -->
+<button class="upload-btn" id="uploadBtn">
+<div class="btn-inner">
+<div class="spinner"></div>
+<span class="btn-text"></span>
+</div>
+</button>
+</div>
+<app-site-footer variant="copyright"></app-site-footer>
+</div>
+

@@ -1,0 +1,13 @@
+<article class="product-card" [style.animation-delay]="index * 0.04 + 's'" (click)="selected.emit(product)">
+  <div *ngIf="product.discount" class="discount-badge">-{{ product.discount }}%</div>
+  <div class="product-img"><span>{{ product.emoji }}</span></div>
+  <div class="product-info">
+    <div class="product-name">{{ product.name }}</div>
+    <div class="product-meta">{{ product.aisle }} · {{ product.shelf }}</div>
+    <div class="product-price-row">
+      <div class="product-price">{{ formatPrice(discountedPrice(product)) }}</div>
+      <div *ngIf="product.discount" class="product-price-original">{{ formatPrice(product.price) }}</div>
+    </div>
+    <button class="card-add-cart" type="button" (click)="$event.stopPropagation(); addToCart.emit(product)">Add</button>
+  </div>
+</article>

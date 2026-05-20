@@ -1,0 +1,42 @@
+<footer [class.copyright-footer]="variant === 'copyright'">
+  <ng-container *ngIf="variant === 'full'; else copyrightOnly">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a routerLink="/home" class="logo-wrap">
+        <div class="logo-icon">🛒</div>
+        <div class="logo-text">
+          <span class="aisle">Aisle</span><span class="wise">Wise</span>
+        </div>
+      </a>
+      <p>Your smart neighbourhood convenience store — open 24/7, always stocked, always friendly.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Store Hours</h5>
+      <ul>
+        <li><span>Open 24 Hours</span></li>
+        <li><span>7 Days a Week</span></li>
+        <li><span>365 Days a Year</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 AisleWise. All rights reserved.</span>
+    <span>Made with love for our community</span>
+  </div>
+  </ng-container>
+
+  <ng-template #copyrightOnly>
+    <span>© 2026 AisleWise. All rights reserved.</span>
+    <span>Made with love for our community</span>
+  </ng-template>
+</footer>

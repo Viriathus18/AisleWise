@@ -1,0 +1,183 @@
+<div #stockcontrolroot="" class="angular-page stock-control-page">
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="/#/home" class="logo-wrap">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text"><span class="aisle">Aisle</span><span class="wise">Wise</span></div>
+    </a>
+    <div class="nav-divider"></div>
+    <button class="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.hash = '#/home'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Back
+    </button>
+    <div class="nav-divider"></div>
+    <span class="nav-page-title">Stock Control</span>
+    <span class="nav-tag">INVENTORY</span>
+  </div>
+  <div class="topbar-right">
+    <div class="profile-wrap">
+      <button class="profile-btn" title="Profile">👤</button>
+      <div class="profile-dropdown" id="profileDrop">
+        <div class="profile-hi"><span>Hi,</span><strong>Manager</strong></div>
+        <button class="logout-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+          Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <h1>Stock <span>Control</span></h1>
+  <p>Add, update or remove products across all aisles and shelves</p>
+</div>
+
+<!-- ══ STAT PILLS ══ -->
+<div class="stats-bar">
+  <div class="stat-pill"><span class="num" id="statAisles">0</span> Aisles</div>
+  <div class="stat-pill"><span class="num" id="statShelves">0</span> Shelves</div>
+  <div class="stat-pill"><span class="num" id="statSKUs">0</span> SKUs</div>
+  <div class="stat-pill"><span class="num" id="statQty">0</span> Total Items</div>
+</div>
+
+<!-- ══ PAGE BODY ══ -->
+<div class="page-wrap">
+  <div class="layout">
+
+    <!-- LEFT: Control Panel -->
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Stock Control</span>
+          <div class="mode-indicator">
+            <div class="mode-dot" id="modeDot"></div>
+            <span id="modeLabel">ADD MODE</span>
+          </div>
+        </div>
+        <div class="form-body">
+
+          <!-- TABS -->
+          <div class="tabs">
+            <button class="tab-btn add active">＋ Add</button>
+            <button class="tab-btn update">✎ Update</button>
+            <button class="tab-btn delete">✕ Delete</button>
+          </div>
+
+          <!-- ADD FORM -->
+          <div class="form-section active" id="form-add">
+            <div class="field-group sku-field">
+              <label>Batch No. </label>
+              <input type="text" id="add-sku" placeholder="e.g. PROD-0042">
+              <div class="sku-status" id="add-sku-status"></div>
+            </div>
+            <div class="field-group">
+              <label>Product Name</label>
+              <input type="text" id="add-name" placeholder="e.g. Whole Milk 1L">
+            </div>
+            <div class="input-row">
+              <div class="field-group">
+                <label>Aisle</label>
+                <input type="text" id="add-aisle" placeholder="e.g. A1">
+              </div>
+              <div class="field-group">
+                <label>Shelf</label>
+                <input type="text" id="add-shelf" placeholder="e.g. Shelf 2">
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Quantity</label>
+              <input type="number" id="add-qty" placeholder="0" min="1">
+            </div>
+            <button class="btn btn-add">＋ Add Stock</button>
+          </div>
+
+          <!-- UPDATE FORM -->
+          <div class="form-section" id="form-update">
+            <div class="field-group">
+              <label>Search by Product Name</label>
+              <input type="text" id="upd-product" placeholder="Enter existing product name">
+              <div class="sku-status" id="upd-product-status"></div>
+            </div>
+            <div class="field-group">
+              <label>Product Quantity</label>
+              <input type="number" id="upd-qty-top" placeholder="Enter product quantity to verify" min="0">
+              <div class="sku-status" id="upd-qty-top-status"></div>
+            </div>
+            <div id="upd-fields" style="display:none;flex-direction:column;gap:14px;">
+              <div class="divider"></div>
+              <p class="section-label">Edit Fields</p>
+              <div class="field-group">
+                <label>Product Name</label>
+                <input type="text" id="upd-name" placeholder="New name (leave blank to keep)">
+              </div>
+              <div class="field-group sku-field">
+                <label>Batch No. (unique identifier)</label>
+                <input type="text" id="upd-new-sku" placeholder="New Batch No. (leave blank to keep)">
+                <div class="sku-status" id="upd-new-sku-status"></div>
+              </div>
+              <div class="field-group">
+                <label>New Quantity</label>
+                <input type="number" id="upd-qty" placeholder="New quantity (leave blank to keep)" min="0">
+              </div>
+              <div class="divider"></div>
+              <p class="section-label">Change Location (optional)</p>
+              <div class="input-row">
+                <div class="field-group">
+                  <label>New Aisle</label>
+                  <input type="text" id="upd-new-aisle" placeholder="e.g. B3">
+                </div>
+                <div class="field-group">
+                  <label>New Shelf</label>
+                  <input type="text" id="upd-new-shelf" placeholder="e.g. Shelf 1">
+                </div>
+              </div>
+              <div class="sku-status" id="upd-loc-status"></div>
+              <input type="hidden" id="upd-current-sku">
+            </div>
+            <button class="btn btn-update">✎ Update Stock</button>
+          </div>
+
+          <!-- DELETE FORM -->
+          <div class="form-section" id="form-delete">
+            <div class="field-group sku-field">
+              <label>SKU to Delete From</label>
+              <input type="text" id="del-sku" placeholder="Enter SKU to remove stock from">
+              <div class="sku-status" id="del-sku-status"></div>
+            </div>
+            <div class="field-group">
+              <label>Quantity to Remove</label>
+              <input type="number" id="del-qty" placeholder="How many units to remove?" min="1">
+              <div class="sku-status" id="del-qty-status"></div>
+            </div>
+            <div id="del-info" style="display:none;">
+              <div class="divider" style="margin:4px 0 10px;"></div>
+              <div class="summary-row" id="del-summary"></div>
+            </div>
+            <button class="btn btn-delete">✕ Delete Stock</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Aisle View -->
+    <div class="aisles-wrap" id="aislesWrap">
+      <div class="no-data">
+        <div class="icon">📦</div>
+        <p>No stock added yet.<br>Start by adding a product on the left.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<app-site-footer></app-site-footer>
+
+<!-- ══ TOAST ══ -->
+<div id="toast"></div>
+</div>
+

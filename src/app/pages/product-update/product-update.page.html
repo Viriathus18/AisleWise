@@ -1,0 +1,92 @@
+<div #productupdateroot="" class="angular-page product-update-page">
+<!-- ═══ HEADER ═══ -->
+  <app-page-header title="Product Update"></app-page-header>
+
+  <!-- ═══ PAGE BODY ═══ -->
+  <div class="page-body">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-eyebrow">🛠️ Inventory Management</div>
+        <div class="card-title">Product <em>Update</em></div>
+      </div>
+
+      <!-- Batch No -->
+      <div class="form-group">
+        <label for="batchNo">
+          Batch Number <span class="req">*</span>
+          <span class="hint">Format: BATCH-YYYY-NNN</span>
+        </label>
+        <input type="text" id="batchNo" placeholder="e.g. BATCH-2024-001" autocomplete="off">
+        <div class="field-error" id="batchError">Please enter a valid batch number.</div>
+      </div>
+
+      <!-- Action Type -->
+      <div class="form-group">
+        <label>Action Type <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-card" id="cardAdd">
+            <input type="radio" name="actionType" value="add">
+            <span class="radio-dot"></span>
+            ➕ Add Stock
+          </label>
+          <label class="radio-card" id="cardRemove">
+            <input type="radio" name="actionType" value="remove">
+            <span class="radio-dot"></span>
+            🗑️ Remove
+          </label>
+        </div>
+        <div class="field-error" id="radioError">Please select an action type.</div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="form-group">
+        <label for="quantity">
+          Quantity <span class="req">*</span>
+        </label>
+        <div class="qty-row">
+          <input type="number" id="quantity" placeholder="1 – 100" min="1" max="100">
+          <div class="unit-select-wrap" id="unitWrap">
+            <select id="unit">
+              <option value="units">Units</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="litre">Litre</option>
+              <option value="ml">ml</option>
+              <option value="crates">Crates</option>
+              <option value="boxes">Boxes</option>
+              <option value="packets">Packets</option>
+              <option value="cartons">Cartons</option>
+              <option value="dozen">Dozen</option>
+              <option value="pcs">Pcs</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-error" id="qtyError">Please enter a valid quantity (min 1).</div>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <!-- Reason -->
+      <div class="form-group">
+        <label for="reason">
+          Reason
+          <span class="hint">(optional)</span>
+        </label>
+        <textarea id="reason" placeholder="Add a note or reason for this update…"></textarea>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <button class="btn-submit" id="submitBtn">Submit Update</button>
+        <button class="btn-cancel">Cancel</button>
+      </div>
+
+      <div class="status-bar" id="statusBar">
+        <span id="statusIcon"></span>
+        <span id="statusText"></span>
+      </div>
+    </div>
+  </div>
+<app-site-footer variant="copyright"></app-site-footer>
+</div>
+

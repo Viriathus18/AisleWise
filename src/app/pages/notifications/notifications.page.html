@@ -1,0 +1,53 @@
+<div #notificationsroot="" class="angular-page notifications-page">
+<div class="shell">
+
+<!-- TOPBAR -->
+<div class="topbar">
+<div class="topbar-left">
+<button class="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.hash = '#/home'">
+<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+
+<div class="topbar-title-wrap">
+<h1>Notifications</h1>
+<p id="unreadLabel">Loading...</p>
+</div>
+</div>
+<button class="btn-mark-all">
+<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+Mark All Read
+</button>
+</div>
+
+<!-- TABS -->
+<div class="tabs-row">
+<button class="tab active">🏪 In-Store</button>
+<button class="tab">📢 Assigned Tasks</button>
+<a href="/#/notification-history" style="text-decoration: none;"><button class="tab">Notification history</button></a>
+</div>
+<div class="tab-divider"></div>
+
+<!-- MANAGER ALERT BANNER -->
+<div class="manager-banner hidden" id="managerBanner">
+📢 You have new alerts from the Store Manager — please review and take action.
+</div>
+
+<!-- LIST -->
+<div class="notif-list" id="notifList"></div>
+
+<div class="empty-state" id="emptyState" style="display:none">
+<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 01-3.46 0"></path></svg>
+All caught up! No notifications.
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination">
+<span class="page-info" id="pageInfo"></span>
+<div class="page-btns" id="pageBtns"></div>
+</div>
+
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+</div>
+

@@ -1,0 +1,169 @@
+<div #storestaffroot="" class="angular-page store-staff-page">
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="/#/home" class="logo-wrap">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text"><span class="aisle">Aisle</span><span class="wise">Wise</span></div>
+    </a>
+    <div class="nav-divider"></div>
+    <button class="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.hash = '#/home'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Back
+    </button>
+    <div class="nav-divider"></div>
+    <span class="nav-page-title">Staff Dashboard</span>
+  </div>
+
+  <div class="topbar-right">
+    <a href="/#/notifications" style="text-decoration:none;">
+      <button class="icon-btn" id="notifBtn" title="Notifications">
+        🔔
+        <span class="notif-dot-indicator" id="staffNotifDot"></span>
+      </button>
+    </a>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <h1>Staff <span>Dashboard</span></h1>
+  <p>Manage inventory, FIFO queues and stock updates</p>
+</div>
+
+<!-- ══ MAIN BODY ══ -->
+<main class="body">
+
+  <!-- PRODUCT UPDATE BANNER -->
+  <a class="product-update-banner" href="/#/stock-control">
+    <div class="pub-left">
+      <div class="pub-icon-wrap">📦</div>
+      <div>
+        <div class="pub-text-title">Aisle Management</div>
+        <div class="pub-text-sub">Add or remove stock,Change location , update batch records</div>
+      </div>
+    </div>
+    <div class="pub-right">
+      <span class="pub-arrow">→</span>
+    </div>
+  </a>
+
+  <!-- INVENTORY + FIFO TWO-COL -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+
+    <!-- REAL-TIME INVENTORY -->
+    <a class="rt-inventory-card" href="/#/inventory">
+      <div class="rt-inv-header">
+        <div class="rt-inv-title">📊 Inventory</div>
+        <span class="rt-live-pill"><span class="rt-live-dot"></span>LIVE</span>
+      </div>
+      <div class="rt-inv-stats">
+        <div class="rt-inv-stat"><div class="rt-inv-stat-val">312</div><div class="rt-inv-stat-lbl">Total SKUs</div></div>
+        <div class="rt-inv-stat warn"><div class="rt-inv-stat-val">14</div><div class="rt-inv-stat-lbl">Low Stock</div></div>
+        <div class="rt-inv-stat danger"><div class="rt-inv-stat-val">7</div><div class="rt-inv-stat-lbl">Out of Stock</div></div>
+      </div>
+      <div class="rt-inv-chart">
+        <div class="rt-inv-bar-row"><span class="rt-inv-bar-lbl">Snacks</span><div class="rt-inv-bar-track"><div class="rt-inv-bar-fill" style="width:85%;background:#2d4a3e"></div></div></div>
+        <div class="rt-inv-bar-row"><span class="rt-inv-bar-lbl">Beverages</span><div class="rt-inv-bar-track"><div class="rt-inv-bar-fill" style="width:62%;background:#d4a017"></div></div></div>
+        <div class="rt-inv-bar-row"><span class="rt-inv-bar-lbl">Groceries</span><div class="rt-inv-bar-track"><div class="rt-inv-bar-fill" style="width:44%;background:#c0392b"></div></div></div>
+        <div class="rt-inv-bar-row"><span class="rt-inv-bar-lbl">Household</span><div class="rt-inv-bar-track"><div class="rt-inv-bar-fill" style="width:73%;background:#2d4a3e"></div></div></div>
+      </div>
+      <div class="rt-inv-cta">View Inventory <span class="rt-inv-arrow">→</span></div>
+    </a>
+
+    <!-- FIFO MANAGEMENT -->
+    <a class="fifo-card" href="/#/fifo">
+      <div class="fifo-card-header">
+        <div class="fifo-card-title">🔄 FIFO Management</div>
+        <span class="fifo-badge">⚠ 3 urgent</span>
+      </div>
+      <div class="fifo-preview">
+        <div class="fifo-preview-item">
+          <div class="fifo-preview-left">
+            <div class="fifo-priority-dot" style="background:#c0392b"></div>
+            <div><div class="fifo-sku">SKU12345</div><div class="fifo-units">3 units</div></div>
+          </div>
+          <span class="fifo-exp-tag">Exp 15 May</span>
+        </div>
+        <div class="fifo-preview-item">
+          <div class="fifo-preview-left">
+            <div class="fifo-priority-dot" style="background:#d4a017"></div>
+            <div><div class="fifo-sku">SKU12346</div><div class="fifo-units">2 units</div></div>
+          </div>
+          <span class="fifo-exp-tag">Exp 16 May</span>
+        </div>
+        <div class="fifo-preview-item">
+          <div class="fifo-preview-left">
+            <div class="fifo-priority-dot" style="background:#d4a017"></div>
+            <div><div class="fifo-sku">SKU12347</div><div class="fifo-units">1 unit</div></div>
+          </div>
+          <span class="fifo-exp-tag">Exp 18 May</span>
+        </div>
+      </div>
+      <div class="fifo-chart-area">
+        <div class="fifo-timeline">
+          <div class="fifo-bar" style="height:30%;background:#2d4a3e;opacity:.5"></div>
+          <div class="fifo-bar" style="height:55%;background:#d4a017;opacity:.7"></div>
+          <div class="fifo-bar" style="height:80%;background:#c0392b;opacity:.8"></div>
+          <div class="fifo-bar" style="height:65%;background:#d4a017;opacity:.7"></div>
+          <div class="fifo-bar" style="height:40%;background:#2d4a3e;opacity:.5"></div>
+          <div class="fifo-bar" style="height:90%;background:#c0392b"></div>
+          <div class="fifo-bar" style="height:50%;background:#d4a017;opacity:.6"></div>
+        </div>
+      </div>
+      <div class="fifo-cta">View FIFO Dashboard <span class="fifo-cta-arrow">→</span></div>
+    </a>
+
+  </div>
+
+  <!-- MINI STATS -->
+  <div class="stats-row">
+    <div class="mini-stat">
+      <span class="mini-stat-label">Total SKUs</span>
+      <span class="mini-stat-val">312</span>
+      <span class="mini-stat-change up">↑ 4 added this week</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat-label">Out of Stock</span>
+      <span class="mini-stat-val">7</span>
+      <span class="mini-stat-change down">↓ needs reorder</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat-label">Restocked Today</span>
+      <span class="mini-stat-val">23</span>
+      <span class="mini-stat-change up">↑ vs 18 yesterday</span>
+    </div>
+  </div>
+
+  <!-- BOTTOM CHARTS -->
+  <div class="bottom-grid">
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div><div class="chart-title">Sales by Category</div><div class="chart-sub">This month</div></div>
+        <span class="badge success">On target</span>
+      </div>
+      <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div><div class="chart-title">Stock Status</div><div class="chart-sub">Current breakdown</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="stockDonut"></canvas></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ FIXED FOOTER ══ -->
+<app-site-footer></app-site-footer>
+
+<!-- FAB -->
+<a class="fab" href="/#/product-update">
+  <span class="fab-pulse"></span>
+  <span class="fab-icon">📦</span>
+  Product Update
+</a>
+
+<div class="toast" id="toast"></div>
+</div>
+

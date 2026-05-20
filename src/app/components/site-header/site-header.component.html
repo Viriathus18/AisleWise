@@ -1,0 +1,42 @@
+<header class="site-header">
+  <a class="logo-mark" routerLink="/home">
+    <div class="logo-icon">🛒</div>
+    <span class="logo-text">Aisle<span>Wise</span></span>
+  </a>
+
+  <button class="icon-btn" type="button" title="Back" (click)="goBack()">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+
+  <ng-container *ngIf="showSearch; else titleBlock">
+    <div class="header-search-wrap">
+      <svg class="header-search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input class="header-search" type="text" placeholder="Search products by name..." autocomplete="off" [value]="searchValue" (input)="searchValueChange.emit($any($event.target).value)">
+    </div>
+
+    <select class="sort-pill" title="Sort products" [value]="sortValue" (change)="sortValueChange.emit($any($event.target).value)">
+      <option value="default">Sort: Relevance</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="name">A → Z</option>
+    </select>
+  </ng-container>
+
+  <ng-template #titleBlock>
+    <div *ngIf="kicker; else plainTitle" class="cart-header-title">
+      <div class="cart-header-kicker">{{ kicker }}</div>
+      <div class="cart-header-name">{{ title }}</div>
+    </div>
+    <ng-template #plainTitle>
+      <span class="header-title">{{ title }}</span>
+    </ng-template>
+  </ng-template>
+
+  <a *ngIf="showCart" class="cart-header-btn" routerLink="/cart" title="View cart">
+    <span class="cart-header-icon">🛒</span>
+    <span class="cart-header-text">Cart</span>
+    <span class="cart-count-badge" [class.is-empty]="cartCount === 0">{{ cartCount }}</span>
+  </a>
+
+  <a *ngIf="showContinueShopping" class="cart-continue-link" routerLink="/customer">Continue shopping</a>
+</header>

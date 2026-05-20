@@ -1,0 +1,42 @@
+<div class="angular-page verify-otp-page">
+  <app-page-header title="Verify Email"></app-page-header>
+
+  <main class="verify-shell">
+    <section class="verify-panel">
+      <div class="verify-icon">✉️</div>
+      <div class="verify-eyebrow">Customer Verification</div>
+      <h1>Enter your OTP</h1>
+      <p>
+        We will use this step for customer email verification. The email service is not connected yet,
+        so any 6 digit code works in this demo.
+      </p>
+
+      <div class="email-pill" *ngIf="email">{{ email }}</div>
+
+      <form [formGroup]="otpForm" (ngSubmit)="verify()" novalidate>
+        <label for="otp">OTP Code</label>
+        <input
+          id="otp"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="123456"
+          autocomplete="one-time-code"
+          formControlName="otp"
+          [class.field-error-state]="!!otpError"
+        >
+        <div class="field-err" [class.show]="!!otpError">{{ otpError }}</div>
+
+        <button class="verify-btn" type="submit">Verify OTP</button>
+      </form>
+
+      <button class="link-btn" type="button" (click)="resendOtp()">Resend OTP</button>
+
+      <div class="status-bar" [class.show]="!!statusText" [class.success]="statusType === 'success'" [class.error-msg]="statusType === 'error'">
+        <span>{{ statusType === 'success' ? '✓' : '!' }}</span>
+        <span>{{ statusText }}</span>
+      </div>
+    </section>
+  </main>
+
+  <app-site-footer variant="copyright"></app-site-footer>
+</div>

@@ -1,0 +1,140 @@
+<div #fiforoot="" class="angular-page fifo-page">
+<!-- ══ ITEM MODAL ══ -->
+<div class="modal-overlay" id="itemModal">
+  <div class="modal">
+    <button class="modal-close">✕</button>
+    <div class="modal-emoji" id="modalEmoji">🧃</div>
+    <div class="modal-title" id="modalTitle">Product Name</div>
+    <div class="modal-sub" id="modalSub">Category · Shelf location</div>
+    <div class="modal-detail" id="modalDetail"></div>
+    <button class="modal-action" id="modalAction">✓ Mark as Moved to Front</button>
+  </div>
+</div>
+
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="/#/home" class="logo-wrap">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text"><span class="aisle">Aisle</span><span class="wise">Wise</span></div>
+    </a>
+    <div class="nav-divider"></div>
+    <button class="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.hash = '#/home'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Back
+    </button>
+    <div class="nav-divider"></div>
+    <span class="nav-page-title">FIFO Recommendations</span>
+    <span class="nav-tag">FIFO</span>
+  </div>
+  <div class="topbar-right">
+    <div class="profile-wrap">
+      <button class="profile-btn" title="Profile">👤</button>
+      <div class="profile-dropdown" id="profileDrop">
+        <div class="profile-hi"><span>Hi,</span><strong>Manager</strong></div>
+        <button class="logout-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+          Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <h1>FIFO <span>Recommendations</span></h1>
+  <p>Smart shelf rotation to minimise waste and maximise freshness</p>
+</div>
+
+<!-- ══ TOOLBAR ══ -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+    <span style="font-size:12px;color:var(--muted);font-weight:600;" id="lastRefresh">Last refreshed just now</span>
+  </div>
+  <button class="export-btn" id="exportBtn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+    Export CSV
+  </button>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-strip" id="summaryStrip"></div>
+
+  <!-- URGENCY TIMELINE -->
+  <div class="timeline-section fade-in">
+    <div class="timeline-header">
+      <div>
+        <div class="timeline-header-title">Expiry Urgency Timeline</div>
+        <div class="timeline-header-sub">Items grouped by days to expiry — darker = more urgent</div>
+      </div>
+    </div>
+    <div class="timeline-body">
+      <div class="timeline-track" id="timelineTrack"></div>
+      <div class="timeline-labels">
+        <span>Today</span><span>3 days</span><span>7 days</span><span>14 days</span><span>30 days</span>
+      </div>
+      <div class="expiry-bars" id="expiryBars"></div>
+    </div>
+  </div>
+
+  <!-- FILTERS + VIEW TOGGLE -->
+  <div class="fifo-header">
+    <div class="section-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="6" rx="1"></rect><rect x="2" y="13" width="20" height="6" rx="1"></rect></svg>
+      Shelf Recommendations
+    </div>
+    <div class="fifo-controls">
+      <button class="ctrl-btn active">All</button>
+      <button class="ctrl-btn crit-btn">🔴 Critical</button>
+      <button class="ctrl-btn warn-btn">🟡 Warning</button>
+      <button class="ctrl-btn safe-btn">🟢 Safe</button>
+      <input class="search-box" id="fifoSearch" placeholder="Search products…">
+      <div class="view-toggle">
+        <button class="view-btn active" id="shelfViewBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="6" rx="1"></rect><rect x="2" y="13" width="20" height="6" rx="1"></rect></svg>
+          Shelf
+        </button>
+        <button class="view-btn" id="listViewBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          List
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHELF VIEW -->
+  <div id="shelf-view"></div>
+
+  <!-- LIST VIEW -->
+  <div id="list-view" style="display:none">
+    <div style="background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border);box-shadow:0 2px 10px var(--shadow);overflow:hidden;margin-bottom:20px;">
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead style="background:var(--bg);">
+            <tr>
+              <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);cursor:pointer;">Product ↕</th>
+              <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);cursor:pointer;">Category ↕</th>
+              <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);cursor:pointer;">Days Left ↕</th>
+              <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);">Expiry Date</th>
+              <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);">Units</th>
+              <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);">FIFO Action</th>
+              <th style="padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);">Done</th>
+            </tr>
+          </thead>
+          <tbody id="listBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ FOOTER ══ -->
+<app-site-footer></app-site-footer>
+</div>
+

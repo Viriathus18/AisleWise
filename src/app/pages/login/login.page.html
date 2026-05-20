@@ -1,0 +1,103 @@
+<div #loginroot="" class="angular-page login-page">
+<div class="page">
+
+    <!-- ════════ LEFT PANEL ════════ -->
+    <div class="left">
+
+      <!-- Floating particles -->
+      
+
+      <!-- Brand -->
+      <div class="brand">
+        <div class="brand-icon">🛒</div>
+        <div class="brand-name">
+          <span>Aisle</span><span>Wise</span>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="hero-logo">
+        <div class="cart-icon">🛒</div>
+        <div class="hero-title">Aisle<span class="accent">Wise</span></div>
+        <div class="hero-sub">Smart Convenience, Every Aisle</div>
+      </div>
+
+      <!-- Features -->
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-icon">📦</div>
+          <div class="feature-text">
+            <h4>Inventory Management</h4>
+            <p>Track stock levels in real-time, reduce waste and never run out of key items.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔔</div>
+          <div class="feature-text">
+            <h4>FIFO Expiry Alerts</h4>
+            <p>Automated alerts ensure older stock moves first, minimising expiry losses.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div class="feature-text">
+            <h4>Trends &amp; Analytics</h4>
+            <p>Discover bestsellers, seasonal demand shifts and pricing opportunities instantly.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🗺️</div>
+          <div class="feature-text">
+            <h4>Aisle Navigation</h4>
+            <p>Customers and staff locate any product on the store map within seconds.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-badge">✦ Trusted by store teams across India</div>
+    </div>
+
+    <!-- ════════ RIGHT PANEL ════════ -->
+    <div class="right">
+
+      <div class="portal-label">🔑 &nbsp;Staff &amp; Manager Portal</div>
+
+      <h1 class="form-title">Welcome <span class="accent">back</span></h1>
+      <p class="form-subtitle">Sign in to access your AisleWise dashboard. Your session is secure and role-verified.</p>
+
+      <form id="loginForm" novalidate="" [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <!-- Email -->
+        <div class="field-group">
+          <label class="field-label" for="emailInput">Email Address <span class="required">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="emailInput" placeholder="you&#64;gmail.com" autocomplete="email" formControlName="email">
+          </div>
+          <div class="error-msg" id="emailError">{{ emailError() }}</div>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label class="field-label" for="passwordInput">Password <span class="required">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input [type]="showPassword ? 'text' : 'password'" id="passwordInput" placeholder="Aa12345#" autocomplete="current-password" formControlName="password">
+            <button type="button" class="toggle-pass" id="togglePass" title="Show/hide password" (click)="togglePassword()">👁️</button>
+          </div>
+          <div class="error-msg" id="passError">{{ passwordError() || authError }}</div>
+        </div>
+
+        <button type="submit" class="btn-login">Sign In →</button>
+
+        <div class="form-links">
+          <a href="/#/forgot-password">Forgot password?</a>
+          <span style="font-size:0.8rem;color:#aaa;">Don't have an account? <a href="/#/signup" class="signup-link">Request access</a></span>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+<app-site-footer></app-site-footer>
+</div>

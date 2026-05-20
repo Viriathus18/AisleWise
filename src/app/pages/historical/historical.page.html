@@ -1,0 +1,171 @@
+<div #historicalroot="" class="angular-page historical-page">
+<div class="tooltip" id="tooltip"></div>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <span class="ticker-inner">
+    📈 Beverages up 14% this week <span class="ticker-sep">|</span> 🔴 Dairy stock low — 4 SKUs critical <span class="ticker-sep">|</span> 🏆 Snacks #1 category today <span class="ticker-sep">|</span> 💰 Today's revenue: ₹18,420 <span class="ticker-sep">|</span> 📦 23 items need reorder <span class="ticker-sep">|</span> ✅ FIFO compliance: 87% <span class="ticker-sep">|</span> 🕐 Last sync: just now
+  </span>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="/#/home" class="logo-wrap">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text"><span class="aisle">Aisle</span><span class="wise">Wise</span></div>
+    </a>
+    <div class="nav-divider"></div>
+    <button class="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.hash = '#/home'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Back
+    </button>
+    <div class="nav-divider"></div>
+    <span class="nav-page-title">Store Analytics</span>
+    <span class="nav-tag">ANALYTICS</span>
+  </div>
+  <div class="topbar-right">
+    <select class="period-select" id="periodSelect">
+      <option value="today">Today</option>
+      <option value="week" selected="">This Week</option>
+      <option value="month">This Month</option>
+      <option value="quarter">This Quarter</option>
+    </select>
+    <button class="export-btn" id="exportBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+      Export CSV
+    </button>
+    <div class="profile-wrap">
+      <button class="profile-btn" title="Profile">👤</button>
+      <div class="profile-dropdown" id="profileDrop">
+        <div class="profile-hi"><span>Hi,</span><strong>Manager</strong></div>
+        <button class="logout-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+          Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Store <span>Analytics</span></h1>
+  <p>Live sales data, stock health and category performance</p>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <div class="bar-controls">
+      <button class="bar-ctrl-btn active">Units</button>
+      <button class="bar-ctrl-btn">Revenue</button>
+      <button class="bar-ctrl-btn">Transactions</button>
+    </div>
+    <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+  </div>
+</div>
+
+<!-- MAIN BODY -->
+<main class="body">
+
+  <!-- TOP GRID: Bar + Donut -->
+  <div class="top-grid">
+
+    <!-- SALES BY CATEGORY -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <div class="card-title-icon" style="background:rgba(45,74,62,.1)">📊</div>
+            Sales by Category
+          </div>
+          <div class="card-sub" id="barSubLabel">Units sold · This Week</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap">
+          <div class="y-axis" id="yAxis"></div>
+          <div class="grid-lines" id="gridLines"></div>
+          <div class="bars-area" id="barsArea"></div>
+        </div>
+        <div class="chart-legend" id="barLegend"></div>
+      </div>
+    </div>
+
+    <!-- STOCK STATUS -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <div class="card-title-icon" style="background:rgba(45,106,69,.1)">📦</div>
+            Stock Status
+          </div>
+          <div class="card-sub">Live inventory health across all categories</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="stock-summary-row" id="stockSummaryRow"></div>
+        <div class="donut-wrap">
+          <div class="donut-canvas-wrap">
+            <canvas id="donutCanvas" width="150" height="150"></canvas>
+            <div class="donut-center">
+              <div class="donut-center-num" id="donutCenterNum">—</div>
+              <div class="donut-center-lbl" id="donutCenterLbl">Total SKUs</div>
+            </div>
+          </div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM GRID: Monthly + Top Categories -->
+  <div class="bottom-grid">
+
+    <!-- MONTHLY PERFORMANCE -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <div class="card-title-icon" style="background:rgba(74,144,217,.1)">📅</div>
+            Monthly Performance
+          </div>
+          <div class="card-sub">Revenue &amp; units over time</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="monthly-kpis" id="monthlyKPIs"></div>
+        <div class="month-tabs" id="monthTabs"></div>
+        <div class="line-chart-area">
+          <canvas id="lineCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP SELLING CATEGORIES -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <div class="card-title-icon" style="background:rgba(139,111,212,.1)">🏆</div>
+            Top Selling Categories
+          </div>
+          <div class="card-sub" id="topCatSub">Ranked by units sold · This Week</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="top-cat-list" id="topCatList"></div>
+        <div class="sparkline-row" style="margin-top:14px;">
+          <span class="sparkline-lbl">7-day trend:</span>
+          <canvas id="sparkCanvas" height="32" style="flex:1;"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+<app-site-footer></app-site-footer>
+</div>
+

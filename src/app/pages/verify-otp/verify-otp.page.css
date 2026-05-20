@@ -1,0 +1,153 @@
+.verify-otp-page {
+  min-height: 100vh;
+  background: #f7f3ea;
+  color: #1f3429;
+}
+
+.verify-shell {
+  min-height: calc(100vh - 180px);
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+}
+
+.verify-panel {
+  width: min(460px, 100%);
+  background: #ffffff;
+  border: 1px solid rgba(31, 52, 41, 0.12);
+  border-radius: 8px;
+  padding: 34px;
+  box-shadow: 0 18px 45px rgba(31, 52, 41, 0.12);
+}
+
+.verify-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff2d9;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.verify-eyebrow {
+  color: #d86f17;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.verify-panel h1 {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-size: 34px;
+}
+
+.verify-panel p {
+  color: #6b756e;
+  line-height: 1.6;
+  margin: 12px 0 20px;
+}
+
+.email-pill {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #eef6f0;
+  color: #1f3429;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.verify-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.verify-panel input {
+  width: 100%;
+  border: 1.5px solid rgba(31, 52, 41, 0.18);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  outline: none;
+}
+
+.verify-panel input:focus {
+  border-color: #1f3429;
+  box-shadow: 0 0 0 4px rgba(31, 52, 41, 0.1);
+}
+
+.verify-panel input.field-error-state {
+  border-color: #b91c1c;
+  background: #fff5f5;
+}
+
+.field-err {
+  display: none;
+  color: #b91c1c;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.field-err.show {
+  display: block;
+}
+
+.verify-btn {
+  width: 100%;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f3429;
+  color: #fff;
+  padding: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.link-btn {
+  border: 0;
+  background: transparent;
+  color: #d86f17;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 12px 0 0;
+}
+
+.status-bar {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  display: none;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-bar.show {
+  display: flex;
+}
+
+.status-bar.success {
+  background: #dff3e6;
+  color: #1f6b44;
+}
+
+.status-bar.error-msg {
+  background: #fff0f0;
+  color: #b91c1c;
+}
+
+@media (max-width: 560px) {
+  .verify-panel {
+    padding: 26px;
+  }
+}

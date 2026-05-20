@@ -1,0 +1,68 @@
+<div class="angular-page customer-page cart-page">
+  <app-site-header
+    title="Your selected products"
+    kicker="Shopping cart"
+    [showCart]="false"
+    [showContinueShopping]="true"
+  ></app-site-header>
+
+  <main class="cart-shell">
+    <section class="cart-hero">
+      <div>
+        <div class="hero-eyebrow">🧾 Ready for checkout</div>
+        <div class="hero-title">Review your cart</div>
+        <div class="hero-sub">Products added from the customer catalogue appear here with quantity, price, and shelf location.</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-num">{{ itemCount }}</div>
+        <div class="hero-badge-label">items in cart</div>
+      </div>
+    </section>
+
+    <div class="cart-status" [ngClass]="statusType">{{ statusMessage }}</div>
+
+    <section class="cart-layout">
+      <div class="cart-list-wrap">
+        <div class="section-head">
+          <div class="section-title">Cart items</div>
+          <button class="see-all-btn" type="button" (click)="refreshCart()">Refresh</button>
+        </div>
+
+        <div class="cart-list" *ngIf="items.length; else emptyCart">
+          <article class="cart-item" *ngFor="let item of items">
+            <div class="cart-item-img">{{ item.emoji }}</div>
+            <div class="cart-item-main">
+              <div class="cart-item-name">{{ item.name }}</div>
+              <div class="cart-item-meta">{{ item.aisle }} · {{ item.shelf }} · Product ID {{ item.productId }}</div>
+              <div class="cart-item-price">{{ formatPrice(item.price) }} each</div>
+            </div>
+            <div class="cart-item-qty">Qty {{ item.quantity }}</div>
+            <div class="cart-item-total">{{ formatPrice(item.quantity * item.price) }}</div>
+            <button class="remove-cart-btn" type="button" (click)="removeItem(item.productId)">Remove</button>
+          </article>
+        </div>
+
+        <ng-template #emptyCart>
+          <div class="empty-state cart-empty">
+            <div class="empty-state-emoji">🛒</div>
+            <div class="empty-state-title">Your cart is empty</div>
+            <div class="empty-state-sub">Add products from the customer store to begin checkout.</div>
+            <a class="empty-cta" routerLink="/customer">Browse products</a>
+          </div>
+        </ng-template>
+      </div>
+
+      <aside class="cart-summary">
+        <div class="summary-title">Order summary</div>
+        <div class="summary-line"><span>Subtotal</span><strong>{{ formatPrice(subtotal) }}</strong></div>
+        <div class="summary-line"><span>Items</span><strong>{{ itemCount }}</strong></div>
+        <div class="summary-line muted"><span>Cart ID</span><strong>{{ cart.cartId }}</strong></div>
+        <div class="summary-total"><span>Total</span><strong>{{ formatPrice(subtotal) }}</strong></div>
+        <button class="checkout-btn" type="button" [disabled]="!items.length" (click)="checkout()">Checkout</button>
+        <a class="summary-link" routerLink="/customer">Add more products</a>
+      </aside>
+    </section>
+  </main>
+
+  <app-site-footer></app-site-footer>
+</div>

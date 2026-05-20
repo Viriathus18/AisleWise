@@ -1,0 +1,273 @@
+<div #inventoryupdateroot="" class="angular-page inventory-update-page">
+<!-- ═══ HEADER ═══ -->
+  <app-page-header title="Inventory Update"></app-page-header>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="main-wrap">
+
+    <!-- Hero -->
+    <div class="page-hero" style="animation:fadeUp .4s ease both;">
+      <div class="hero-icon-wrap">📦</div>
+      <div class="hero-text">
+        <div class="hero-eyebrow">Stock Management</div>
+        <div class="hero-title">Inventory Update</div>
+        <div class="hero-sub">Add new stock or remove expired items from shelves in real time.</div>
+      </div>
+    </div>
+
+    <!-- Live Stats -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-mini" style="animation-delay:.05s">
+        <div class="stat-mini-label">Total Actions</div>
+        <div class="stat-mini-value" id="statTotal">0</div>
+        <div class="stat-mini-sub">All time</div>
+      </div>
+      <div class="stat-mini" style="animation-delay:.1s">
+        <div class="stat-mini-label">Added</div>
+        <div class="stat-mini-value" id="statAdded" style="color:var(--discount)">0</div>
+        <div class="stat-mini-sub">Stock additions</div>
+      </div>
+      <div class="stat-mini" style="animation-delay:.15s">
+        <div class="stat-mini-label">Removed</div>
+        <div class="stat-mini-value" id="statRemoved" style="color:var(--accent)">0</div>
+        <div class="stat-mini-sub">Expired items</div>
+      </div>
+    </div>
+
+    <!-- Action Selection -->
+    <div class="card" style="animation-delay:.1s">
+      <div class="card-title">
+        <div class="card-title-dot"></div>Inventory Action
+      </div>
+      <div class="action-toggle">
+        <label class="action-btn active-add" id="btnAdd">
+          <input type="radio" name="action" value="add" checked="">
+          <div class="action-btn-icon">➕</div>
+          <div>
+            <div class="action-btn-label">Add Stock</div>
+            <div class="action-btn-sub">Record incoming inventory</div>
+          </div>
+        </label>
+        <label class="action-btn" id="btnRemove">
+          <input type="radio" name="action" value="remove">
+          <div class="action-btn-icon">🗑️</div>
+          <div>
+            <div class="action-btn-label">Remove Expired</div>
+            <div class="action-btn-sub">Discard expired stock</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="card" style="animation-delay:.15s" id="productDetailsCard">
+      <div class="csv-bypass-banner" id="csvBypassBanner">
+        ✅ CSV file attached — product details not required.
+        <button id="csvBypassClear">Remove CSV</button>
+      </div>
+      <div class="card-title">
+        <div class="card-title-dot"></div>Product Details
+      </div>
+      <div class="form-grid">
+
+        <!-- Product Name Dropdown -->
+        <div class="field field-full">
+          <label class="field-label">Product Name</label>
+          <div class="select-wrap">
+            <select class="field-select" id="productSelect">
+              <option value="">— Select a product —</option>
+              <optgroup label="🍿 Snacks">
+                <option value="Kettle Chips">Kettle Chips</option>
+                <option value="Lay's Classic">Lay's Classic</option>
+                <option value="Oreo Cookies">Oreo Cookies</option>
+                <option value="Dairy Milk Chocolate">Dairy Milk Chocolate</option>
+                <option value="Pretzel Sticks">Pretzel Sticks</option>
+                <option value="Popcorn Butter">Popcorn Butter</option>
+                <option value="Kurkure Masala">Kurkure Masala</option>
+                <option value="Pringles Original">Pringles Original</option>
+              </optgroup>
+              <optgroup label="🥤 Beverages">
+                <option value="Coca-Cola 500ml">Coca-Cola 500ml</option>
+                <option value="Minute Maid Orange">Minute Maid Orange</option>
+                <option value="Red Bull 250ml">Red Bull 250ml</option>
+                <option value="Bisleri Water 1L">Bisleri Water 1L</option>
+                <option value="Nescafé Classic">Nescafé Classic</option>
+                <option value="Tropicana Apple">Tropicana Apple</option>
+                <option value="Sprite 500ml">Sprite 500ml</option>
+              </optgroup>
+              <optgroup label="🛒 Groceries">
+                <option value="Atta 5kg">Atta 5kg</option>
+                <option value="Basmati Rice 1kg">Basmati Rice 1kg</option>
+                <option value="Toor Dal 500g">Toor Dal 500g</option>
+                <option value="Sunflower Oil 1L">Sunflower Oil 1L</option>
+                <option value="Sugar 1kg">Sugar 1kg</option>
+                <option value="Salt 1kg">Salt 1kg</option>
+                <option value="Pasta 500g">Pasta 500g</option>
+                <option value="Garlic Paste 200g">Garlic Paste 200g</option>
+              </optgroup>
+              <optgroup label="🏠 Household">
+                <option value="Harpic Toilet Cleaner">Harpic Toilet Cleaner</option>
+                <option value="Dettol Soap 3pk">Dettol Soap 3pk</option>
+                <option value="Vim Bar 200g">Vim Bar 200g</option>
+                <option value="Odonil Air Freshener">Odonil Air Freshener</option>
+                <option value="Broom">Broom</option>
+                <option value="Tissue Box 100pcs">Tissue Box 100pcs</option>
+                <option value="Garbage Bags 30pk">Garbage Bags 30pk</option>
+              </optgroup>
+              <optgroup label="🍽️ Prepared Food">
+                <option value="Veg Sandwich">Veg Sandwich</option>
+                <option value="Veg Wrap">Veg Wrap</option>
+                <option value="Samosa 2pcs">Samosa 2pcs</option>
+                <option value="Chicken Roll">Chicken Roll</option>
+                <option value="Pasta Salad">Pasta Salad</option>
+                <option value="Veggie Pizza Slice">Veggie Pizza Slice</option>
+              </optgroup>
+              <optgroup label="🥛 Dairy">
+                <option value="Amul Butter 100g">Amul Butter 100g</option>
+                <option value="Mother Dairy Curd">Mother Dairy Curd</option>
+                <option value="Cheddar Cheese 200g">Cheddar Cheese 200g</option>
+                <option value="Farm Eggs 6pcs">Farm Eggs 6pcs</option>
+                <option value="Lassi 200ml">Lassi 200ml</option>
+              </optgroup>
+              <optgroup label="🍞 Bakery">
+                <option value="Whole Wheat Bread">Whole Wheat Bread</option>
+                <option value="Croissant">Croissant</option>
+                <option value="Birthday Cake 500g">Birthday Cake 500g</option>
+                <option value="Gift Box">Gift Box</option>
+                <option value="Blueberry Muffin">Blueberry Muffin</option>
+              </optgroup>
+              <optgroup label="❄️ Frozen">
+                <option value="Amul Ice Cream 500ml">Amul Ice Cream 500ml</option>
+                <option value="Frozen Peas 500g">Frozen Peas 500g</option>
+                <option value="Fish Fingers 400g">Fish Fingers 400g</option>
+                <option value="Frozen Fries 1kg">Frozen Fries 1kg</option>
+                <option value="Vadilal Kulfi 6pk">Vadilal Kulfi 6pk</option>
+              </optgroup>
+            </select>
+            
+          </div>
+          <span class="error-msg" id="productError"></span>
+          
+        </div>
+
+        <!-- Batch Number -->
+        <div class="field">
+          <label class="field-label">Batch Number</label>
+          <input type="text" id="itemId" class="field-input" placeholder="e.g. ABC-123" autocomplete="off">
+          <span class="error-msg" id="itemIdError"></span>
+        </div>
+
+        <!-- Quantity + Unit -->
+        <div class="field">
+          <label class="field-label">Quantity &amp; Unit</label>
+          <div class="qty-unit-row">
+            <input type="text" id="quantity" class="field-input" placeholder="e.g. 25" autocomplete="off">
+            <div class="unit-select-wrap">
+              <select class="unit-select" id="unitSelect">
+                <optgroup label="Count">
+                  <option value="pcs">Pieces</option>
+                  <option value="units">Units</option>
+                  <option value="pairs">Pairs</option>
+                  <option value="packs">Packs</option>
+                  <option value="boxes">Boxes</option>
+                  <option value="crates">Crates</option>
+                  <option value="cartons">Cartons</option>
+                  <option value="trays">Trays</option>
+                  <option value="bags">Bags</option>
+                  <option value="bundles">Bundles</option>
+                  <option value="rolls">Rolls</option>
+                  <option value="sets">Sets</option>
+                </optgroup>
+                <optgroup label="Weight">
+                  <option value="kg">kg</option>
+                  <option value="g">g</option>
+                  <option value="mg">mg</option>
+                </optgroup>
+                <optgroup label="Volume">
+                  <option value="L">L</option>
+                  <option value="mL">mL</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="remove-qty-note" id="removeQtyNote">⚠️ Removing stock — enter exact quantity being discarded</div>
+          <span class="error-msg" id="quantityError"></span>
+        </div>
+
+      </div>
+
+      <div class="field">
+  <label class="field-label">Aisle Number</label>
+  <input type="text" id="aisleNumber" class="field-input" placeholder="e.g. A-12" autocomplete="off">
+  <span class="validation-error" id="error-aisle"></span>
+</div>
+
+<div class="field">
+  <label class="field-label">Shelf Number</label>
+  <input type="text" id="shelfNumber" class="field-input" placeholder="e.g. S-05" autocomplete="off">
+  <span class="validation-error" id="error-shelf"></span>
+</div>
+    </div>
+
+    <!-- CSV Upload -->
+    <div class="card" style="animation-delay:.2s">
+      <div class="card-title">
+        <div class="card-title-dot"></div>Bulk Upload
+      </div>
+      <div class="divider-row" style="margin-bottom:16px">
+        <div class="divider-line"></div>
+        <div class="divider-text">Or upload a CSV file</div>
+        <div class="divider-line"></div>
+      </div>
+      <div class="upload-zone" id="uploadBox">
+        <div class="upload-icon">📂</div>
+        <div class="upload-title">Drag &amp; drop or click to upload</div>
+        <div class="upload-sub">CSV files only · Max 5 MB</div>
+        <div class="upload-file-name" id="uploadFileName">No file selected</div>
+        <input type="file" id="csvInput" accept=".csv" hidden="">
+      </div>
+      <span class="error-msg" id="csvError" style="margin-top:8px;display:block;"></span>
+
+      <!-- Submit -->
+      <button class="submit-btn" id="submitBtn" style="margin-top:20px;">
+        <span id="submitBtnIcon">📦</span>
+        <span id="submitBtnText">Submit Update</span>
+      </button>
+    </div>
+
+    <!-- Inventory History -->
+    <div class="card" style="animation-delay:.25s">
+      <div class="card-title">
+        <div class="card-title-dot"></div>Inventory History
+      </div>
+      <div class="history-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Product</th>
+              <th>Batch</th>
+              <th>Qty</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <div id="emptyHistory" class="empty-history" style="display:none;">
+          <div class="empty-history-icon">📋</div>
+          <div class="empty-history-text">No history yet. Submit an update to get started.</div>
+        </div>
+      </div>
+      <div class="history-footer">
+        <span class="history-count" id="historyCount">0 records</span>
+        <button class="clear-btn" id="clearBtn">Clear History</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+<app-site-footer variant="copyright"></app-site-footer>
+</div>
+

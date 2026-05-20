@@ -1,0 +1,169 @@
+<div #adminroot="" class="angular-page admin-page">
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <!-- Logo -->
+    <a href="/#/home" class="logo-wrap">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text"><span class="aisle">Aisle</span><span class="wise">Wise</span></div>
+    </a>
+
+    <div class="nav-divider"></div>
+
+    <button class="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.hash = '#/home'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Back
+    </button>
+
+    <div class="nav-divider"></div>
+    <span class="nav-page-title">Admin Dashboard</span>
+  </div>
+
+  <div class="topbar-right">
+    <!-- Store Map Button -->
+    <button class="btn-nav btn-nav-map">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+      Store Map
+    </button>
+
+    <a href="/#/pos" style="text-decoration:none;">
+      <button class="icon-btn" title="POS">⬆️</button>
+    </a>
+    <a href="/#/notifications" style="text-decoration:none;">
+      <button class="icon-btn" title="Notifications">🔔</button>
+    </a>
+    <button class="profile-btn" id="profileBtn" title="Profile">SA</button>
+  </div>
+
+  <!-- Profile Dropdown -->
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="pd-header">
+      <div class="pd-avatar">SA</div>
+      <div class="pd-name">System Admin</div>
+      <div class="pd-role">System Administrator</div>
+    </div>
+    <div class="pd-body">
+      <button class="pd-action-btn logout-btn">🔒 &nbsp;Logout</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <h1>Admin <span>Dashboard</span></h1>
+  <p>Manage registrations, accounts and store settings</p>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon total">📋</div>
+      <div class="stat-info">
+        <div class="stat-label">Total Requests</div>
+        <div class="stat-value" id="statTotal">5</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon approved">✓</div>
+      <div class="stat-info">
+        <div class="stat-label">Approved</div>
+        <div class="stat-value" id="statApproved">0</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon rejected">✕</div>
+      <div class="stat-info">
+        <div class="stat-label">Rejected</div>
+        <div class="stat-value" id="statRejected">0</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon pending">⏳</div>
+      <div class="stat-info">
+        <div class="stat-label">Pending</div>
+        <div class="stat-value" id="statPending">5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panels -->
+  <div class="panels">
+
+    <!-- Registration Validation -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">User Registration Validation</span>
+        <span class="badge badge-warning" id="pendingBadge">1 pending</span>
+      </div>
+      <div class="panel-body" id="regList"></div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Recent Activity</span>
+        <span class="badge badge-info">Live</span>
+      </div>
+      <div class="panel-body" id="activityList"></div>
+    </div>
+
+    <!-- Staff & Manager Table -->
+    <div class="panel panel-full">
+      <div class="panel-header">
+        <span class="panel-title">Staff &amp; Manager Accounts</span>
+        <span class="badge badge-danger" id="disabledBadge">0 disabled</span>
+      </div>
+      <div class="panel-body" style="padding:0 0 8px;">
+        <table class="staff-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Last Login</th>
+              <th>Failed Logins</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="staffTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ══ SITE FOOTER ══ -->
+<app-site-footer></app-site-footer>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Logout Modal -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal">
+    <h3>Confirm Logout</h3>
+    <p>Are you sure you want to log out of the Admin Dashboard? Your session will be securely ended.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-danger">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toggle Disable Modal -->
+<div class="modal-overlay" id="toggleModal">
+  <div class="modal">
+    <h3 id="toggleModalTitle">Disable Account</h3>
+    <p id="toggleModalMsg">Disabling this account will prevent the user from logging in. You can re-enable it at any time.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-primary" id="toggleModalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+</div>
+

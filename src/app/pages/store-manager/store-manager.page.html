@@ -1,0 +1,1537 @@
+<div #storemanagerroot="" class="angular-page store-manager-page"> 
+
+  
+
+<!-- SIDEBAR --> 
+
+<div class="sidebar" id="sidebar"> 
+
+<div class="sidebar-header"> 
+
+<div class="sidebar-logo"> 
+
+<div class="sidebar-logo-icon">🛒</div> 
+
+<span class="sidebar-logo-text">Aisle<span>Wise</span></span> 
+
+</div> 
+
+<button class="sidebar-close-btn" id="sidebarCloseBtn" title="Close sidebar">✕</button> 
+
+</div> 
+
+  
+
+<nav class="sidebar-nav"> 
+
+<div class="sidebar-section-label">QUICK ACTIONS</div> 
+
+  
+
+<a class="sidebar-item active" href="/#/home"> 
+
+<div class="sidebar-item-icon">🏠</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Dashboard</div> 
+
+<div class="sidebar-item-sub">Overview & KPIs</div> 
+
+</div> 
+
+</a> 
+
+  
+
+<a class="sidebar-item" href="/#/inventory-update"> 
+
+<div class="sidebar-item-icon">📦</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Inventory Update</div> 
+
+<div class="sidebar-item-sub">Add or remove stock</div> 
+
+</div> 
+
+<span class="sidebar-badge warn">18</span> 
+
+</a> 
+
+
+<a class="sidebar-item" href="/#/System-Audit"> 
+
+<div class="sidebar-item-icon">📦</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Stock Audit</div> 
+
+<div class="sidebar-item-sub">Audit stock</div> 
+
+</div> 
+
+<span class="sidebar-badge warn">18</span> 
+
+</a> 
+  
+
+<a class="sidebar-item" href="/#/expiry-threshold"> 
+
+<div class="sidebar-item-icon">⌛</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Expiry Threshold</div> 
+
+<div class="sidebar-item-sub">Set alert thresholds</div> 
+
+</div> 
+
+</a> 
+
+  
+
+<a class="sidebar-item" href="/#/dynamic-pricing" id="dynamicPricingLink"> 
+
+<div class="sidebar-item-icon">💲</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Dynamic Pricing</div> 
+
+<div class="sidebar-item-sub">AI-powered price rules</div> 
+
+</div> 
+
+<span class="sidebar-badge new">NEW</span> 
+
+</a> 
+
+  
+
+<div class="sidebar-divider"></div> 
+
+<div class="sidebar-section-label">ANALYTICS</div> 
+
+  
+
+<a class="sidebar-item" href="/#/inventory"> 
+
+<div class="sidebar-item-icon">📊</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Inventory</div> 
+
+<div class="sidebar-item-sub">Full stock view</div> 
+
+</div> 
+
+</a> 
+
+  
+
+<a class="sidebar-item" href="/#/fifo"> 
+
+<div class="sidebar-item-icon">🔄</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">FIFO Alerts</div> 
+
+<div class="sidebar-item-sub">First in, first out</div> 
+
+</div> 
+
+<span class="sidebar-badge danger">5</span> 
+
+</a> 
+
+  
+
+<a class="sidebar-item" href="/#/historical"> 
+
+<div class="sidebar-item-icon">📈</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Historical Analysis</div> 
+
+<div class="sidebar-item-sub">Trends & reports</div> 
+
+</div> 
+
+</a> 
+
+  
+
+<a class="sidebar-item" href="/#/notifications"> 
+
+<div class="sidebar-item-icon">🔔</div> 
+
+<div class="sidebar-item-content"> 
+
+<div class="sidebar-item-title">Notifications</div> 
+
+<div class="sidebar-item-sub">Staff alerts</div> 
+
+</div> 
+
+<span class="sidebar-badge orange">3</span> 
+
+</a> 
+
+</nav> 
+
+  
+
+<div class="sidebar-footer"> 
+
+<div class="sidebar-profile"> 
+
+<div class="sidebar-avatar">SM</div> 
+
+<div class="sidebar-profile-info"> 
+
+<div class="sidebar-profile-name">Store Manager</div> 
+
+<div class="sidebar-profile-role">Admin Access</div> 
+
+</div> 
+
+<button class="sidebar-logout-btn" title="Logout">🔒</button> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- SIDEBAR OVERLAY --> 
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div> 
+
+  
+
+<!-- VIBRANT REFRESH OVERLAY --> 
+
+<div id="refreshOverlay"> 
+
+<div class="ro-mesh"></div> 
+
+<div class="ro-grid-lines"></div> 
+
+<div class="ro-hud"> 
+
+<div class="ro-logo"> 
+
+<div class="ro-logo-icon">🛒</div> 
+
+<div class="ro-logo-text">Aisle<span>Wise</span></div> 
+
+</div> 
+
+<div class="ro-tiles"> 
+
+<div class="ro-tile ro-tile-shimmer"> 
+
+<div class="ro-tile-val" id="rTile1">248</div> 
+
+<div class="ro-tile-lbl">Products</div> 
+
+</div> 
+
+<div class="ro-tile ro-tile-shimmer"> 
+
+<div class="ro-tile-val" style="color:#d4a017" id="rTile2">18</div> 
+
+<div class="ro-tile-lbl">Expiring</div> 
+
+</div> 
+
+<div class="ro-tile ro-tile-shimmer"> 
+
+<div class="ro-tile-val" style="color:#e07070" id="rTile3">5</div> 
+
+<div class="ro-tile-lbl">Expired</div> 
+
+</div> 
+
+<div class="ro-tile ro-tile-shimmer"> 
+
+<div class="ro-tile-val" id="rTile4">9d</div> 
+
+<div class="ro-tile-lbl">Avg Expiry</div> 
+
+</div> 
+
+</div> 
+
+<div class="ro-progress-wrap"> 
+
+<div class="ro-progress-track"> 
+
+<div class="ro-progress-fill" id="rProgressFill"></div> 
+
+</div> 
+
+<div class="ro-progress-pct" id="rProgressPct">0%</div> 
+
+</div> 
+
+<div class="ro-status-row"> 
+
+<div class="ro-status" id="refreshStatus">Connecting to store…</div> 
+
+<div class="ro-dots"> 
+
+<div class="ro-dot lit" id="rdot0"></div> 
+
+<div class="ro-dot" id="rdot1"></div> 
+
+<div class="ro-dot" id="rdot2"></div> 
+
+<div class="ro-dot" id="rdot3"></div> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<div id="pageContent"> 
+
+<nav class="topbar"> 
+
+<!-- Hamburger for sidebar --> 
+
+<button class="icon-btn sidebar-toggle-btn" id="sidebarToggleBtn" title="Menu"> 
+
+<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"> 
+
+<line x1="3" y1="6" x2="21" y2="6"/> 
+
+<line x1="3" y1="12" x2="21" y2="12"/> 
+
+<line x1="3" y1="18" x2="21" y2="18"/> 
+
+</svg> 
+
+</button> 
+
+  
+
+<a class="logo-mark" href="/#/home"> 
+
+<div class="logo-icon">🛒</div> 
+
+<span class="logo-text">Aisle<span>Wise</span></span> 
+
+</a> 
+
+  
+
+<button class="icon-btn" title="Back" type="button" 
+
+onclick="history.length > 1 ? history.back() : location.hash = '#/home'"> 
+
+<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"> 
+
+<polyline points="15 18 9 12 15 6"></polyline> 
+
+</svg> 
+
+</button> 
+
+  
+
+<div class="topbar-title">Store Manager Dashboard</div> 
+
+  
+
+<div class="topbar-actions"> 
+
+<a style="text-decoration:none;" href="/#/notifications"> 
+
+<button class="icon-btn" title="Notifications"> 
+
+🔔<span class="notif-dot" id="notifDot"></span> 
+
+</button> 
+
+</a> 
+
+<button class="icon-btn" id="refreshBtn" title="Refresh"> 
+
+<span id="refreshIcon">🔄</span> 
+
+</button> 
+
+<div class="nav-spacer"></div> 
+
+<button class="profile-btn" id="profileBtn" title="Profile">SM</button> 
+
+<div class="profile-dropdown" id="profileDropdown"> 
+
+<div class="pd-header"> 
+
+<div class="pd-avatar">SM</div> 
+
+<div class="pd-name">Store Manager</div> 
+
+<div class="pd-role">Store Manager</div> 
+
+</div> 
+
+<div class="pd-body"> 
+
+<button class="pd-action-btn">🔒 &nbsp;Logout</button> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+</nav> 
+
+  
+
+<!-- Logout Modal --> 
+
+<div class="modal-overlay" id="logoutModal"> 
+
+<div class="modal" style="padding:28px;"> 
+
+<h3 style="margin-bottom:12px;">Confirm Logout</h3> 
+
+<p style="color:var(--text-muted);font-size:13.5px;">Are you sure you want to log out?</p> 
+
+<div class="modal-actions" style="margin-top:20px;"> 
+
+<button class="btn btn-ghost">Cancel</button> 
+
+<button class="btn btn-danger">Logout</button> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- ACTION BANNERS ROW --> 
+<!-- 
+<div class="action-banners-row"> 
+
+<a class="product-update-banner" href="/#/inventory-update"> 
+
+<div class="pub-left"> 
+
+<div class="pub-icon-wrap">📦</div> 
+
+<div> 
+
+<div class="pub-text-title">Inventory Update</div>  -->
+<!-- 
+<div class="pub-text-sub">Add or remove stock, update batch records</div> 
+
+</div> 
+
+</div> 
+
+<span class="pub-arrow">→</span> 
+
+</a> 
+
+  
+
+<a class="product-update-banner banner-expiry" href="/#/expiry-threshold"> 
+
+<div class="pub-left"> 
+
+<div class="pub-icon-wrap">⌛</div> 
+
+<div> 
+
+<div class="pub-text-title">Expiry Threshold</div> 
+
+<div class="pub-text-sub">Set Expiry Threshold</div> 
+
+</div> 
+
+</div> 
+
+<span class="pub-arrow">→</span> 
+
+</a> 
+
+  
+
+<a class="product-update-banner banner-pricing" href="/#/dynamic-pricing"> 
+
+<div class="pub-left"> 
+
+<div class="pub-icon-wrap">💲</div> 
+
+<div> 
+
+<div class="pub-text-title">Dynamic Pricing</div> 
+
+<div class="pub-text-sub">AI-powered expiry-based price rules</div> 
+
+</div> 
+
+</div> 
+
+<div class="pub-badge-new">NEW</div> 
+
+<span class="pub-arrow">→</span> 
+
+</a> 
+
+</div>  -->
+
+  
+
+<div class="main"> 
+
+<div class="left-col fade-in"> 
+
+  
+
+<!-- KPI GRID --> 
+
+<div class="kpi-grid"> 
+
+<div class="kpi-tile" data-animate-count="248"> 
+
+<div class="kpi-label">Total Products 
+
+<div class="kpi-icon" style="background:#e8f3ee">📦</div> 
+
+</div> 
+
+<div class="kpi-value kpi-counter">248</div> 
+
+<div class="kpi-sub up">↑ 12 this week</div> 
+
+<div class="kpi-sparkline"> 
+
+<svg viewBox="0 0 80 24" preserveAspectRatio="none"> 
+
+<polyline points="0,20 13,16 26,14 39,10 52,7 65,4 80,2" fill="none" stroke="#2d6a4f" stroke-width="1.8" stroke-linecap="round"/> 
+
+</svg> 
+
+</div> 
+
+</div> 
+
+<div class="kpi-tile" data-animate-count="18"> 
+
+<div class="kpi-label">Expiring Soon 
+
+<div class="kpi-icon" style="background:#fef3dc">⚠️</div> 
+
+</div> 
+
+<div class="kpi-value kpi-counter" style="color:var(--warning)">18</div> 
+
+<div class="kpi-sub warn">≤ 7 days</div> 
+
+<div class="kpi-sparkline warn-spark"> 
+
+<svg viewBox="0 0 80 24" preserveAspectRatio="none"> 
+
+<polyline points="0,4 13,8 26,6 39,12 52,10 65,14 80,18" fill="none" stroke="#d4a017" stroke-width="1.8" stroke-linecap="round"/> 
+
+</svg> 
+
+</div> 
+
+</div> 
+
+<div class="kpi-tile" data-animate-count="5"> 
+
+<div class="kpi-label">Expired 
+
+<div class="kpi-icon" style="background:#fdecea">🚨</div> 
+
+</div> 
+
+<div class="kpi-value kpi-counter" style="color:var(--danger)">5</div> 
+
+<div class="kpi-sub danger">Flagged for removal</div> 
+
+<div class="kpi-sparkline danger-spark"> 
+
+<svg viewBox="0 0 80 24" preserveAspectRatio="none"> 
+
+<polyline points="0,8 13,10 26,12 39,14 52,16 65,18 80,20" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round"/> 
+
+</svg> 
+
+</div> 
+
+</div> 
+
+<div class="kpi-tile" data-animate-count="9"> 
+
+<div class="kpi-label">Avg. Days to Expiry 
+
+<div class="kpi-icon" style="background:#e8f3ee">📅</div> 
+
+</div> 
+
+<div class="kpi-value kpi-counter">9</div> 
+
+<div class="kpi-sub">Across all products</div> 
+
+<div class="kpi-sparkline"> 
+
+<svg viewBox="0 0 80 24" preserveAspectRatio="none"> 
+
+<polyline points="0,14 13,12 26,10 39,12 52,9 65,11 80,10" fill="none" stroke="#2d6a4f" stroke-width="1.8" stroke-linecap="round"/> 
+
+</svg> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- STATS ROW: DONUT + LINE + BAR --> 
+
+<div class="stats-row-triple"> 
+
+  
+
+<!-- ANIMATED DONUT --> 
+
+<div class="chart-card donut-card"> 
+
+<div class="card-title" style="margin-bottom:10px">Expiry Status</div> 
+
+<div class="donut-chart-wrap"> 
+
+<svg class="donut-svg" width="150" height="150" viewBox="0 0 150 150"> 
+
+<circle class="donut-bg" cx="75" cy="75" r="58"/> 
+
+<circle class="donut-seg donut-ok" cx="75" cy="75" r="58" data-pct="91"/> 
+
+<circle class="donut-seg donut-warn" cx="75" cy="75" r="58" data-pct="7" data-offset-pct="91"/> 
+
+<circle class="donut-seg donut-expired" cx="75" cy="75" r="58" data-pct="2" data-offset-pct="98"/> 
+
+</svg> 
+
+<div class="donut-center"> 
+
+<div class="donut-center-num" id="donutTotal">248</div> 
+
+<div class="donut-center-lbl">Total</div> 
+
+</div> 
+
+</div> 
+
+<div class="legend"> 
+
+<div class="legend-item"> 
+
+<div class="legend-left"><div class="legend-dot" style="background:#2d6a4f"></div>OK</div> 
+
+<div class="legend-val">225 (91%)</div> 
+
+</div> 
+
+<div class="legend-item"> 
+
+<div class="legend-left"><div class="legend-dot" style="background:#d4a017"></div>Expiring Soon</div> 
+
+<div class="legend-val">18 (7%)</div> 
+
+</div> 
+
+<div class="legend-item"> 
+
+<div class="legend-left"><div class="legend-dot" style="background:#c0392b"></div>Expired</div> 
+
+<div class="legend-val">5 (2%)</div> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- ANIMATED LINE CHART --> 
+
+<div class="chart-card line-card"> 
+
+<div class="chart-header"> 
+
+<div class="card-title" style="margin-bottom:2px">Expiring Trend</div> 
+
+<div class="chart-sub">Items expiring over next 14 days</div> 
+
+<!-- Tab switcher --> 
+
+<div class="chart-tabs"> 
+
+<button class="chart-tab active" data-tab="expiry">Expiry</button> 
+
+<button class="chart-tab" data-tab="stock">Stock In</button> 
+
+<button class="chart-tab" data-tab="sales">Sales</button> 
+
+</div> 
+
+</div> 
+
+<div class="animated-line-chart" id="lineChartWrap"> 
+
+<svg id="lineChartSvg" viewBox="0 0 500 140" preserveAspectRatio="xMidYMid meet"> 
+
+<defs> 
+
+<linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1"> 
+
+<stop offset="0%" stop-color="#d4a017" stop-opacity=".25"/> 
+
+<stop offset="100%" stop-color="#d4a017" stop-opacity="0"/> 
+
+</linearGradient> 
+
+<linearGradient id="lineGradBlue" x1="0" y1="0" x2="0" y2="1"> 
+
+<stop offset="0%" stop-color="#2d6a4f" stop-opacity=".25"/> 
+
+<stop offset="100%" stop-color="#2d6a4f" stop-opacity="0"/> 
+
+</linearGradient> 
+
+</defs> 
+
+<!-- Grid lines --> 
+
+<line x1="30" y1="20" x2="490" y2="20" stroke="#e5e3dc" stroke-width="1"/> 
+
+<line x1="30" y1="50" x2="490" y2="50" stroke="#e5e3dc" stroke-width="1"/> 
+
+<line x1="30" y1="80" x2="490" y2="80" stroke="#e5e3dc" stroke-width="1"/> 
+
+<line x1="30" y1="110" x2="490" y2="110" stroke="#e5e3dc" stroke-width="1"/> 
+
+<!-- Y labels --> 
+
+<text x="24" y="23" text-anchor="end" font-size="11" fill="#aba99f" font-family="DM Mono">12</text> 
+
+<text x="24" y="53" text-anchor="end" font-size="11" fill="#aba99f" font-family="DM Mono">9</text> 
+
+<text x="24" y="83" text-anchor="end" font-size="11" fill="#aba99f" font-family="DM Mono">6</text> 
+
+<text x="24" y="113" text-anchor="end" font-size="11" fill="#aba99f" font-family="DM Mono">3</text> 
+
+<!-- Area fill --> 
+
+<path id="lineArea" d="M30,110 L110,100 L190,87 L270,73 L350,55 L430,38 L490,20 L490,110 Z" fill="url(#lineGrad)"/> 
+
+<!-- Line path animated --> 
+
+<polyline id="linePolyline" points="30,110 110,100 190,87 270,73 350,55 430,38 490,20" 
+
+fill="none" stroke="#d4a017" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" 
+
+class="animated-line"/> 
+
+<!-- Dots with hover tooltip --> 
+
+<circle class="chart-dot" cx="30" cy="110" r="5" fill="#d4a017" stroke="#fff" stroke-width="2" data-val="2"/> 
+
+<circle class="chart-dot" cx="110" cy="100" r="5" fill="#d4a017" stroke="#fff" stroke-width="2" data-val="4"/> 
+
+<circle class="chart-dot" cx="190" cy="87" r="5" fill="#d4a017" stroke="#fff" stroke-width="2" data-val="5"/> 
+
+<circle class="chart-dot" cx="270" cy="73" r="5" fill="#d4a017" stroke="#fff" stroke-width="2" data-val="7"/> 
+
+<circle class="chart-dot" cx="350" cy="55" r="5" fill="#d4a017" stroke="#fff" stroke-width="2" data-val="9"/> 
+
+<circle class="chart-dot" cx="430" cy="38" r="5" fill="#d4a017" stroke="#fff" stroke-width="2" data-val="11"/> 
+
+<circle class="chart-dot" cx="490" cy="20" r="5" fill="#d4a017" stroke="#fff" stroke-width="2" data-val="12"/> 
+
+</svg> 
+
+<!-- Tooltip --> 
+
+<div class="chart-tooltip" id="chartTooltip">12 items</div> 
+
+</div> 
+
+<div class="chart-x-labels"> 
+
+<span class="chart-x-label">Today</span> 
+
+<span class="chart-x-label">+3d</span> 
+
+<span class="chart-x-label">+5d</span> 
+
+<span class="chart-x-label">+7d</span> 
+
+<span class="chart-x-label">+10d</span> 
+
+<span class="chart-x-label">+12d</span> 
+
+<span class="chart-x-label">+14d</span> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- ANIMATED BAR CHART (Category Breakdown) --> 
+
+<div class="chart-card bar-card"> 
+
+<div class="card-title" style="margin-bottom:10px">Category Breakdown</div> 
+
+<div class="bar-chart-vert" id="barChartWrap"> 
+
+<!-- Bars drawn by JS/CSS animation --> 
+
+<div class="bar-group"> 
+
+<div class="bar-col"> 
+
+<div class="bar-fill-wrap"><div class="bar-fill-anim" style="--bar-h:82%;background:#2d6a4f" data-label="82%"></div></div> 
+
+<div class="bar-col-label">Dairy</div> 
+
+</div> 
+
+<div class="bar-col"> 
+
+<div class="bar-fill-wrap"><div class="bar-fill-anim" style="--bar-h:60%;background:#d4a017" data-label="60%"></div></div> 
+
+<div class="bar-col-label">Bakery</div> 
+
+</div> 
+
+<div class="bar-col"> 
+
+<div class="bar-fill-wrap"><div class="bar-fill-anim" style="--bar-h:38%;background:#c0392b" data-label="38%"></div></div> 
+
+<div class="bar-col-label">Meat</div> 
+
+</div> 
+
+<div class="bar-col"> 
+
+<div class="bar-fill-wrap"><div class="bar-fill-anim" style="--bar-h:71%;background:#2d6a4f" data-label="71%"></div></div> 
+
+<div class="bar-col-label">Produce</div> 
+
+</div> 
+
+<div class="bar-col"> 
+
+<div class="bar-fill-wrap"><div class="bar-fill-anim" style="--bar-h:55%;background:#e8650a" data-label="55%"></div></div> 
+
+<div class="bar-col-label">Frozen</div> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- INVENTORY TABLE --> 
+
+<div class="card table-card"> 
+
+<div class="table-header"> 
+
+<div class="table-title">Inventory</div> 
+
+<div class="table-actions"> 
+
+<input class="table-search" id="tableSearch" placeholder="🔍 Search products…" type="text"> 
+
+<button class="btn-sm primary">+ Add Item</button> 
+
+</div> 
+
+</div> 
+
+<table id="inventoryTable"> 
+
+<thead> 
+
+<tr> 
+
+<th><input type="checkbox" class="checkbox" id="selectAll"></th> 
+
+<th>SKU</th> 
+
+<th class="sort-icon" data-col="1">Product Name</th> 
+
+<th>Category</th> 
+
+<th class="sort-icon" data-col="3">Expiry Date</th> 
+
+<th>Days Left</th> 
+
+<th>Threshold</th> 
+
+<th>Status</th> 
+
+<th>Actions</th> 
+
+</tr> 
+
+</thead> 
+
+<tbody id="tableBody"></tbody> 
+
+</table> 
+
+<div class="table-footer" id="tableFooter"></div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- RIGHT COL --> 
+
+<div class="right-col"> 
+
+  
+
+<!-- Inventory summary card --> 
+
+<a class="rt-card" href="/#/inventory"> 
+
+<div class="rt-card-header"> 
+
+<div class="rt-card-title">📊 Inventory</div> 
+
+<span class="rt-live-badge"><span class="rt-live-dot"></span>LIVE</span> 
+
+</div> 
+
+<div class="rt-stats-row"> 
+
+<div class="rt-stat"> 
+
+<div class="rt-stat-val">248</div> 
+
+<div class="rt-stat-lbl">Total SKUs</div> 
+
+</div> 
+
+<div class="rt-stat warn"> 
+
+<div class="rt-stat-val">14</div> 
+
+<div class="rt-stat-lbl">Low Stock</div> 
+
+</div> 
+
+<div class="rt-stat danger"> 
+
+<div class="rt-stat-val">7</div> 
+
+<div class="rt-stat-lbl">Out of Stock</div> 
+
+</div> 
+
+</div> 
+
+<div class="rt-bars"> 
+
+<div class="rt-bar-row"><span class="rt-bar-lbl">Dairy</span> 
+
+<div class="rt-bar-track"><div class="rt-bar-fill animated-bar" style="--bar-w:82%;background:#2d6a4f"></div></div> 
+
+</div> 
+
+<div class="rt-bar-row"><span class="rt-bar-lbl">Bakery</span> 
+
+<div class="rt-bar-track"><div class="rt-bar-fill animated-bar" style="--bar-w:60%;background:#d4a017"></div></div> 
+
+</div> 
+
+<div class="rt-bar-row"><span class="rt-bar-lbl">Meat</span> 
+
+<div class="rt-bar-track"><div class="rt-bar-fill animated-bar" style="--bar-w:38%;background:#c0392b"></div></div> 
+
+</div> 
+
+<div class="rt-bar-row"><span class="rt-bar-lbl">Produce</span> 
+
+<div class="rt-bar-track"><div class="rt-bar-fill animated-bar" style="--bar-w:71%;background:#2d6a4f"></div></div> 
+
+</div> 
+
+</div> 
+
+<div class="rt-cta">View Full Inventory Dashboard <span class="rt-cta-arrow">→</span></div> 
+
+</a> 
+
+  
+
+<!-- Dynamic Pricing Card (NEW) --> 
+
+<a class="rt-card pricing-card" href="/#/dynamic-pricing"> 
+
+<div class="pricing-card-glow"></div> 
+
+<div class="rt-card-header"> 
+
+<div class="rt-card-title">💲 Dynamic Pricing</div> 
+
+<span class="rt-new-badge">NEW</span> 
+
+</div> 
+
+<div class="pricing-stats"> 
+
+<div class="pricing-stat"> 
+
+<div class="pricing-stat-val">12</div> 
+
+<div class="pricing-stat-lbl">Active Rules</div> 
+
+</div> 
+
+<div class="pricing-stat"> 
+
+<div class="pricing-stat-val warn">8</div> 
+
+<div class="pricing-stat-lbl">Triggered Today</div> 
+
+</div> 
+
+</div> 
+
+<div class="pricing-rule-list"> 
+
+<div class="pricing-rule"> 
+
+<div class="pricing-rule-left"> 
+
+<div class="pricing-rule-icon">⏱</div> 
+
+<div> 
+
+<div class="pricing-rule-name">Expiry -10% Rule</div> 
+
+<div class="pricing-rule-desc">≤5 days → 10% off</div> 
+
+</div> 
+
+</div> 
+
+<span class="pricing-rule-badge active">Active</span> 
+
+</div> 
+
+<div class="pricing-rule"> 
+
+<div class="pricing-rule-left"> 
+
+<div class="pricing-rule-icon">🚨</div> 
+
+<div> 
+
+<div class="pricing-rule-name">Critical Discount</div> 
+
+<div class="pricing-rule-desc">≤2 days → 30% off</div> 
+
+</div> 
+
+</div> 
+
+<span class="pricing-rule-badge active">Active</span> 
+
+</div> 
+
+<div class="pricing-rule"> 
+
+<div class="pricing-rule-left"> 
+
+<div class="pricing-rule-icon">📉</div> 
+
+<div> 
+
+<div class="pricing-rule-name">Overstock Rule</div> 
+
+<div class="pricing-rule-desc">&gt;200 units → 5% off</div> 
+
+</div> 
+
+</div> 
+
+<span class="pricing-rule-badge paused">Paused</span> 
+
+</div> 
+
+</div> 
+
+<div class="rt-cta" style="background:linear-gradient(90deg,#e8f3ee,#fff)">Manage Pricing Rules <span class="rt-cta-arrow">→</span></div> 
+
+</a> 
+
+  
+
+<!-- FIFO --> 
+
+<div class="card"> 
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"> 
+
+<div class="card-title" style="margin-bottom:0">FIFO Recommendations</div> 
+
+<span style="font-size:12px;cursor:pointer;color:var(--text-muted)" title="First In, First Out">ⓘ</span> 
+
+</div> 
+
+<div class="fifo-list"> 
+
+<div class="fifo-item fifo-anim" style="animation-delay:.05s"> 
+
+<div> 
+
+<div class="fifo-sku">SKU12345</div> 
+
+<div style="font-weight:500;font-size:13px;margin-top:2px">3 units</div> 
+
+</div> 
+
+<div class="fifo-exp">Exp 15 May</div> 
+
+</div> 
+
+<div class="fifo-item fifo-anim" style="animation-delay:.12s"> 
+
+<div> 
+
+<div class="fifo-sku">SKU12346</div> 
+
+<div style="font-weight:500;font-size:13px;margin-top:2px">2 units</div> 
+
+</div> 
+
+<div class="fifo-exp">Exp 16 May</div> 
+
+</div> 
+
+<div class="fifo-item fifo-anim" style="animation-delay:.19s"> 
+
+<div> 
+
+<div class="fifo-sku">SKU12347</div> 
+
+<div style="font-weight:500;font-size:13px;margin-top:2px">1 unit</div> 
+
+</div> 
+
+<div class="fifo-exp">Exp 18 May</div> 
+
+</div> 
+
+</div> 
+
+<a class="view-all-link" href="/#/fifo">View All FIFO Alerts →</a> 
+
+</div> 
+
+  
+
+<!-- Fast movers --> 
+
+<div class="card"> 
+
+<div class="card-title">Trend <span style="font-size:11px;font-weight:400;color:var(--text-muted)">(Last 7 Days)</span></div> 
+
+<div class="fast-movers"> 
+
+<div class="fast-item fast-anim" style="animation-delay:.05s"> 
+
+<div class="fast-rank">1</div> 
+
+<div class="fast-info"> 
+
+<div class="fast-name">Bread Loaf 400g</div> 
+
+<div class="fast-sku">SKU56789</div> 
+
+</div> 
+
+<div> 
+
+<div class="fast-sold">84</div> 
+
+<div class="fast-sold-lbl">units sold</div> 
+
+</div> 
+
+</div> 
+
+<div class="fast-item fast-anim" style="animation-delay:.12s"> 
+
+<div class="fast-rank">2</div> 
+
+<div class="fast-info"> 
+
+<div class="fast-name">Eggs (Pack of 6)</div> 
+
+<div class="fast-sku">SKU67890</div> 
+
+</div> 
+
+<div> 
+
+<div class="fast-sold">72</div> 
+
+<div class="fast-sold-lbl">units sold</div> 
+
+</div> 
+
+</div> 
+
+<div class="fast-item fast-anim" style="animation-delay:.19s"> 
+
+<div class="fast-rank">3</div> 
+
+<div class="fast-info"> 
+
+<div class="fast-name">Butter 250g</div> 
+
+<div class="fast-sku">SKU78901</div> 
+
+</div> 
+
+<div> 
+
+<div class="fast-sold">65</div> 
+
+<div class="fast-sold-lbl">units sold</div> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+<a class="view-all-link" href="/#/historical">View the analysis →</a> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<app-site-footer></app-site-footer> 
+
+  
+
+<!-- ALERT MODAL --> 
+
+<div class="modal-overlay" id="alertModal"> 
+
+<div class="modal"> 
+
+<div class="modal-header"> 
+
+<div class="modal-title">🔔 Send Inventory Alert</div> 
+
+<button class="modal-close">✕</button> 
+
+</div> 
+
+<div class="modal-body"> 
+
+<div class="staff-info-banner">✅ Alert will be sent to Store Staff notification feed automatically.</div> 
+
+<div class="modal-info"><strong id="alertProductName"></strong><span id="alertProductDetails"></span></div> 
+
+<div class="form-group"> 
+
+<label class="form-label">ALERT TYPE *</label> 
+
+<select class="form-select" id="alertType"> 
+
+<option value="">Select type...</option> 
+
+<option>Markdown / Discount</option> 
+
+<option>Remove from Shelf</option> 
+
+<option>Transfer to Outlet</option> 
+
+<option>Reorder Stock</option> 
+
+</select> 
+
+<div class="form-error" id="err-type">Please select an alert type.</div> 
+
+</div> 
+
+<div class="form-group"> 
+
+<label class="form-label">MESSAGE (optional)</label> 
+
+<textarea class="form-textarea" id="alertMessage" placeholder="Additional notes for staff..."></textarea> 
+
+</div> 
+
+</div> 
+
+<div class="modal-footer"> 
+
+<button class="btn btn-ghost">Cancel</button> 
+
+<button class="btn btn-primary">🔔 Send to Staff</button> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- ADD ITEM MODAL --> 
+
+<div class="modal-overlay" id="addModal"> 
+
+<div class="modal"> 
+
+<div class="modal-header"> 
+
+<div class="modal-title">Add Inventory Item</div> 
+
+<button class="modal-close">✕</button> 
+
+</div> 
+
+<div class="modal-body"> 
+
+<div class="form-group"><label class="form-label">SKU *</label><input type="text" class="form-input" id="newSku" placeholder="e.g. SKU12350"> 
+
+<div class="form-error" id="err-sku">SKU is required and must start with SKU.</div> 
+
+</div> 
+
+<div class="form-group"><label class="form-label">PRODUCT NAME *</label><input type="text" class="form-input" id="newName" placeholder="e.g. Whole Milk 2L"> 
+
+<div class="form-error" id="err-name">Product name is required (min 3 chars).</div> 
+
+</div> 
+
+<div class="form-group"><label class="form-label">CATEGORY *</label> 
+
+<select class="form-select" id="newCategory"> 
+
+<option> 
+
+value="">Select category...</option> 
+
+<option>Dairy</option><option>Meat</option><option>Seafood</option> 
+
+<option>Bakery</option><option>Produce</option><option>Frozen</option><option>Beverages</option> 
+
+</select> 
+
+<div class="form-error" id="err-category">Please select a category.</div> 
+
+</div> 
+
+<div class="form-group"><label class="form-label">EXPIRY DATE *</label><input type="date" class="form-input" id="newExpiry"> 
+
+<div class="form-error" id="err-expiry">Expiry date must be today or in the future.</div> 
+
+</div> 
+
+<div class="form-group"><label class="form-label">THRESHOLD (DAYS) *</label><input type="number" class="form-input" id="newThreshold" placeholder="e.g. 7" min="1" max="30"> 
+
+<div class="form-error" id="err-threshold">Threshold must be between 1 and 30 days.</div> 
+
+</div> 
+
+</div> 
+
+<div class="modal-footer"> 
+
+<button class="btn btn-ghost">Cancel</button> 
+
+<button class="btn btn-primary">+ Add Item</button> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+<!-- DYNAMIC PRICING MODAL --> 
+
+<div class="modal-overlay" id="pricingModal"> 
+
+<div class="modal modal-wide"> 
+
+<div class="modal-header"> 
+
+<div class="modal-title">💲 Dynamic Pricing Rule</div> 
+
+<button class="modal-close" id="pricingModalClose">✕</button> 
+
+</div> 
+
+<div class="modal-body"> 
+
+<div class="staff-info-banner" style="background:#e8f3ee;border-color:rgba(45,106,79,.2);color:#2d6a4f"> 
+
+💡 Rules are applied automatically when conditions are met. 
+
+</div> 
+
+<div class="form-group"> 
+
+<label class="form-label">RULE NAME *</label> 
+
+<input type="text" class="form-input" placeholder="e.g. Near-Expiry Discount"> 
+
+</div> 
+
+<div class="form-row"> 
+
+<div class="form-group" style="flex:1"> 
+
+<label class="form-label">CONDITION</label> 
+
+<select class="form-select"> 
+
+<option>Days to Expiry ≤</option> 
+
+<option>Stock Units ≥</option> 
+
+<option>Stock Units ≤</option> 
+
+</select> 
+
+</div> 
+
+<div class="form-group" style="flex:1"> 
+
+<label class="form-label">VALUE</label> 
+
+<input type="number" class="form-input" placeholder="e.g. 5"> 
+
+</div> 
+
+</div> 
+
+<div class="form-row"> 
+
+<div class="form-group" style="flex:1"> 
+
+<label class="form-label">ACTION</label> 
+
+<select class="form-select"> 
+
+<option>Reduce Price By %</option> 
+
+<option>Reduce Price By £</option> 
+
+<option>Set Fixed Price</option> 
+
+</select> 
+
+</div> 
+
+<div class="form-group" style="flex:1"> 
+
+<label class="form-label">AMOUNT</label> 
+
+<input type="number" class="form-input" placeholder="e.g. 10"> 
+
+</div> 
+
+</div> 
+
+<div class="form-group"> 
+
+<label class="form-label">APPLY TO CATEGORIES</label> 
+
+<div class="category-chips"> 
+
+<label class="chip-label"><input type="checkbox" checked> Dairy</label> 
+
+<label class="chip-label"><input type="checkbox"> Bakery</label> 
+
+<label class="chip-label"><input type="checkbox"> Meat</label> 
+
+<label class="chip-label"><input type="checkbox"> Produce</label> 
+
+<label class="chip-label"><input type="checkbox"> Frozen</label> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+<div class="modal-footer"> 
+
+<button class="btn btn-ghost">Cancel</button> 
+
+<button class="btn btn-primary">💲 Save Rule</button> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+  
+
+</div><!-- /pageContent --> 
+
+  
+
+<div class="toast-container" id="toastContainer"></div> 
+
+</div> 

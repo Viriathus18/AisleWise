@@ -1,0 +1,534 @@
+<div class="angular-page customer-page">
+  <!-- <app-site-header
+    [showSearch]="true"
+    [searchValue]="searchQuery"
+    [sortValue]="activeSort"
+    [cartCount]="cart.itemCount"
+    (searchValueChange)="updateSearch($event)"
+    (sortValueChange)="updateSort($event)"
+  ></app-site-header> -->
+
+  <!-- ══ TOP NAV BAR ══ -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="topbar-logo" type="button" (click)="seeAll()">
+          <span class="tl-icon">🛒</span>
+          <span class="tl-name">AisleWise</span>
+        </button>
+        <div class="topbar-cats">
+          <button
+            *ngFor="let cat of allCategories"
+            class="tc-pill"
+            [class.tc-active]="activeCategory === cat.id"
+            type="button"
+            (click)="selectCategory(cat.id)"
+          >
+            {{ cat.emoji }} {{ cat.label }}
+            <span class="tc-count">{{ categoryCount(cat) }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="tb-search-wrap">
+          <svg class="tb-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input
+            class="tb-search"
+            type="text"
+            placeholder="Search products…"
+            [value]="searchQuery"
+            (input)="updateSearch($any($event.target).value)"
+          />
+          <button *ngIf="searchQuery" class="tb-clear" type="button" (click)="updateSearch('')">✕</button>
+        </div>
+        <div class="tb-sort-wrap">
+          <select class="tb-sort" (change)="updateSort($any($event.target).value)" [value]="activeSort">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="name">A → Z</option>
+            <option value="expiry">Expiry: Soonest</option>
+          </select>
+        </div>
+        <a class="tb-cart-btn" routerLink="/cart">
+          <span class="tb-cart-icon">🛒</span>
+          <span class="tb-cart-label">Cart</span>
+          <span class="tb-cart-badge" [class.empty]="cart.itemCount === 0">{{ cart.itemCount }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- ══ BROWSE PANE ══ -->
+    <ng-container *ngIf="pane === 'browse'">
+
+      <!-- HERO BANNER -->
+      <div class="hero-strip">
+        <div class="hero-strip-inner">
+          <div class="hs-left">
+            <div class="hs-eyebrow">🌿 Fresh Today</div>
+            <h1 class="hs-title">Your everyday <em>essentials</em> — smarter & faster</h1>
+            <p class="hs-sub">50+ products across 7 categories with real-time expiry tracking &amp; dynamic pricing.</p>
+            <div class="hs-actions">
+              <button class="hs-cta" type="button" (click)="setFilter('all')">Shop All</button>
+              <button class="hs-cta-ghost" type="button" (click)="mapVisible = !mapVisible">{{ mapVisible ? 'Hide Map' : '🗺️ Store Map' }}</button>
+            </div>
+          </div>
+          <div class="hs-right">
+            <div class="hs-stat-card" (click)="setFilter('discount')">
+              <div class="hsc-num">{{ onSaleProducts.length }}</div>
+              <div class="hsc-label">Items on Sale</div>
+            </div>
+            <div class="hs-stat-card hs-stat-alt">
+              <div class="hsc-num">{{allProducts.length }}</div>
+              <div class="hsc-label">Total Products</div>
+            </div>
+            <div class="hs-stat-card hs-stat-alt2">
+              <div class="hsc-num">{{ allCategories.length - 1 }}</div>
+              <div class="hsc-label">Categories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACCESS CARDS -->
+      <div class="quick-strip">
+        <button class="qs-card qs-map" type="button" (click)="mapVisible = !mapVisible">
+          <span class="qs-icon">🗺️</span>
+          <div class="qs-body">
+            <div class="qs-label">Navigate</div>
+            <div class="qs-title">Store Map</div>
+          </div>
+          <span class="qs-arrow">›</span>
+        </button>
+        <a class="qs-card qs-dynamic" routerLink="/dynamic">
+          <span class="qs-icon">📊</span>
+          <div class="qs-body">
+            <div class="qs-label">Smart</div>
+            <div class="qs-title">Dynamic Pricing</div>
+          </div>
+          <span class="qs-arrow">›</span>
+        </a>
+        <button class="qs-card qs-deals" type="button" (click)="setFilter('discount')">
+          <span class="qs-icon">🏷️</span>
+          <div class="qs-body">
+            <div class="qs-label">Today's</div>
+            <div class="qs-title">Deals</div>
+          </div>
+          <span class="qs-badge-chip">{{ onSaleProducts.length }}</span>
+        </button>
+        <a class="qs-card qs-cart" routerLink="/cart">
+          <span class="qs-icon">🛒</span>
+          <div class="qs-body">
+            <div class="qs-label">Your</div>
+            <div class="qs-title">Cart</div>
+          </div>
+          <span class="qs-badge-chip">{{ cart.itemCount }}</span>
+        </a>
+      </div>
+
+      <!-- STORE MAP (inline) -->
+      <div *ngIf="mapVisible" class="map-panel">
+        <div class="map-panel-head">
+          <span class="map-title">🗺️ Store Map</span>
+          <button class="map-close" type="button" (click)="mapVisible = false">Close ✕</button>
+        </div>
+        <div class="map-grid">
+          <div *ngFor="let cat of allCategories.slice(1)" class="map-cell" (click)="selectCategory(cat.id)">
+            <span class="mc-emoji">{{ cat.emoji }}</span>
+            <strong class="mc-name">{{ cat.label }}</strong>
+            <span class="mc-count">{{ categoryCount(cat) }} items</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEST SELLERS -->
+      <ng-container *ngIf="activeCategory === 'all'">
+        <div class="section-head">
+          <div class="sh-left">
+            <span class="sh-badge">⭐</span>
+            <h2 class="sh-title">Best Sellers</h2>
+          </div>
+          <button class="sh-see-all" type="button" (click)="seeAll()">See all →</button>
+        </div>
+
+        <!-- SORT BAR -->
+        <div class="sort-bar">
+          <span class="sort-bar-label">Sort by:</span>
+          <button class="sort-chip" [class.active]="activeSort === 'default'" type="button" (click)="updateSort('default')">Default</button>
+          <button class="sort-chip" [class.active]="activeSort === 'price-asc'" type="button" (click)="updateSort('price-asc')">Price ↑</button>
+          <button class="sort-chip" [class.active]="activeSort === 'price-desc'" type="button" (click)="updateSort('price-desc')">Price ↓</button>
+          <button class="sort-chip" [class.active]="activeSort === 'name'" type="button" (click)="updateSort('name')">A–Z</button>
+          <button class="sort-chip" [class.active]="activeSort === 'expiry'" type="button" (click)="updateSort('expiry')">Expiry Soon</button>
+        </div>
+
+        <div class="products-grid">
+          <div
+            *ngFor="let product of bestSellers; index as i"
+            class="pcard"
+            [style.animation-delay]="(i * 0.05) + 's'"
+            (click)="openDetail(product)"
+          >
+            <div class="pcard-img">
+              <span>{{ product.emoji }}</span>
+              <span *ngIf="product.discount" class="pcard-discount-badge">-{{ product.discount }}%</span>
+              <span class="pcard-expiry-dot" [ngClass]="'dot-' + expiryAlertClass(product)" *ngIf="expiryAlertClass(product)"></span>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-name">{{ product.name }}</div>
+              <div class="pcard-meta">{{ product.aisle }} · Shelf {{ product.shelf }}</div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">{{ formatPrice(discountedPrice(product)) }}</span>
+                <span *ngIf="product.discount" class="pcard-orig">{{ formatPrice(product.price) }}</span>
+              </div>
+              <div class="pcard-cart-area" (click)="$event.stopPropagation()">
+                <ng-container *ngIf="getCartQty(product) === 0; else stepperTpl">
+                  <button class="pcard-add-btn" type="button" (click)="addToCart(product)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add
+                  </button>
+                </ng-container>
+                <ng-template #stepperTpl>
+                  <div class="pcard-stepper">
+                    <button class="ps-btn" type="button" (click)="decrementCart(product)">
+                      <span *ngIf="getCartQty(product) === 1">🗑️</span>
+                      <span *ngIf="getCartQty(product) > 1">−</span>
+                    </button>
+                    <span class="ps-qty">{{ getCartQty(product) }}</span>
+                    <button class="ps-btn ps-plus" type="button" (click)="addToCart(product)">+</button>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ON SALE -->
+        <div class="section-head">
+          <div class="sh-left">
+            <span class="sh-badge sh-badge-sale">🏷️</span>
+            <h2 class="sh-title">On Sale Today</h2>
+          </div>
+        </div>
+        <div class="products-grid">
+          <div
+            *ngFor="let product of onSaleProducts; index as i"
+            class="pcard pcard-sale"
+            [style.animation-delay]="(i * 0.04) + 's'"
+            (click)="openDetail(product)"
+          >
+            <div class="pcard-img">
+              <span>{{ product.emoji }}</span>
+              <span class="pcard-discount-badge">-{{ product.discount }}%</span>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-name">{{ product.name }}</div>
+              <div class="pcard-meta">{{ product.aisle }} · Shelf {{ product.shelf }}</div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">{{ formatPrice(discountedPrice(product)) }}</span>
+                <span class="pcard-orig">{{ formatPrice(product.price) }}</span>
+              </div>
+              <div class="pcard-cart-area" (click)="$event.stopPropagation()">
+                <ng-container *ngIf="getCartQty(product) === 0; else stepperSaleTpl">
+                  <button class="pcard-add-btn" type="button" (click)="addToCart(product)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add
+                  </button>
+                </ng-container>
+                <ng-template #stepperSaleTpl>
+                  <div class="pcard-stepper">
+                    <button class="ps-btn" type="button" (click)="decrementCart(product)">
+                      <span *ngIf="getCartQty(product) === 1">🗑️</span>
+                      <span *ngIf="getCartQty(product) > 1">−</span>
+                    </button>
+                    <span class="ps-qty">{{ getCartQty(product) }}</span>
+                    <button class="ps-btn ps-plus" type="button" (click)="addToCart(product)">+</button>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- CATEGORY VIEW -->
+      <ng-container *ngIf="activeCategory !== 'all'">
+        <div class="section-head">
+          <div class="sh-left">
+            <span class="sh-badge">{{ activeCategoryEmoji }}</span>
+            <h2 class="sh-title">{{ activeCategoryLabel }}</h2>
+          </div>
+          <button class="sh-see-all" type="button" (click)="seeAll()">← All Products</button>
+        </div>
+        <div class="sort-bar">
+          <span class="sort-bar-label">Sort by:</span>
+          <button class="sort-chip" [class.active]="activeSort === 'default'" type="button" (click)="updateSort('default')">Default</button>
+          <button class="sort-chip" [class.active]="activeSort === 'price-asc'" type="button" (click)="updateSort('price-asc')">Price ↑</button>
+          <button class="sort-chip" [class.active]="activeSort === 'price-desc'" type="button" (click)="updateSort('price-desc')">Price ↓</button>
+          <button class="sort-chip" [class.active]="activeSort === 'name'" type="button" (click)="updateSort('name')">A–Z</button>
+          <button class="sort-chip" [class.active]="activeSort === 'expiry'" type="button" (click)="updateSort('expiry')">Expiry Soon</button>
+        </div>
+        <div class="products-grid">
+          <div
+            *ngFor="let product of categoryProducts; index as i"
+            class="pcard"
+            [style.animation-delay]="(i * 0.04) + 's'"
+            (click)="openDetail(product)"
+          >
+            <div class="pcard-img">
+              <span>{{ product.emoji }}</span>
+              <span *ngIf="product.discount" class="pcard-discount-badge">-{{ product.discount }}%</span>
+              <span class="pcard-expiry-dot" [ngClass]="'dot-' + expiryAlertClass(product)" *ngIf="expiryAlertClass(product)"></span>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-name">{{ product.name }}</div>
+              <div class="pcard-meta">Shelf {{ product.shelf }} · Slot {{ product.slot }}</div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">{{ formatPrice(discountedPrice(product)) }}</span>
+                <span *ngIf="product.discount" class="pcard-orig">{{ formatPrice(product.price) }}</span>
+              </div>
+              <div class="pcard-cart-area" (click)="$event.stopPropagation()">
+                <ng-container *ngIf="getCartQty(product) === 0; else stepperCatTpl">
+                  <button class="pcard-add-btn" type="button" (click)="addToCart(product)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add
+                  </button>
+                </ng-container>
+                <ng-template #stepperCatTpl>
+                  <div class="pcard-stepper">
+                    <button class="ps-btn" type="button" (click)="decrementCart(product)">
+                      <span *ngIf="getCartQty(product) === 1">🗑️</span>
+                      <span *ngIf="getCartQty(product) > 1">−</span>
+                    </button>
+                    <span class="ps-qty">{{ getCartQty(product) }}</span>
+                    <button class="ps-btn ps-plus" type="button" (click)="addToCart(product)">+</button>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+    </ng-container>
+
+    <!-- ══ SEARCH PANE ══ -->
+    <ng-container *ngIf="pane === 'search'">
+      <div class="search-header">
+        <div class="srh-top">
+          <h2 class="srh-title">{{ searchQuery ? '"' + searchQuery + '"' : 'All Products' }}</h2>
+          <span class="srh-count">{{ searchProducts.length }} result{{ searchProducts.length !== 1 ? 's' : '' }}</span>
+        </div>
+        <div class="filter-row">
+          <span class="fl-label">Filter:</span>
+          <button
+            *ngFor="let cat of allCategories"
+            class="fl-chip"
+            [class.active]="activeFilter === cat.id"
+            type="button"
+            (click)="setFilter(cat.id)"
+          >{{ cat.emoji }} {{ cat.label }}</button>
+          <button class="fl-chip fl-sale" [class.active]="activeFilter === 'discount'" type="button" (click)="setFilter('discount')">🏷️ On Sale</button>
+          <div class="fl-divider"></div>
+          <button class="sort-chip" [class.active]="activeSort === 'default'" type="button" (click)="updateSort('default')">Default</button>
+          <button class="sort-chip" [class.active]="activeSort === 'price-asc'" type="button" (click)="updateSort('price-asc')">Price ↑</button>
+          <button class="sort-chip" [class.active]="activeSort === 'price-desc'" type="button" (click)="updateSort('price-desc')">Price ↓</button>
+          <button class="sort-chip" [class.active]="activeSort === 'name'" type="button" (click)="updateSort('name')">A–Z</button>
+        </div>
+      </div>
+
+      <!-- Regular products -->
+      <div class="res-section" *ngIf="activeFilter !== 'discount'">
+        <div class="res-section-head">
+          <span class="res-badge res-regular">Regular Price</span>
+          <span class="res-count">{{ normalSearchProducts.length }} items</span>
+        </div>
+        <div *ngIf="normalSearchProducts.length === 0" class="empty-state">
+          <div class="es-emoji">🔍</div>
+          <div class="es-title">No products found</div>
+          <div class="es-sub">Try adjusting your search or filters</div>
+        </div>
+        <div class="products-grid">
+          <div
+            *ngFor="let product of normalSearchProducts; index as i"
+            class="pcard"
+            [style.animation-delay]="(i * 0.04) + 's'"
+            (click)="openDetail(product)"
+          >
+            <div class="pcard-img">
+              <span>{{ product.emoji }}</span>
+              <span class="pcard-expiry-dot" [ngClass]="'dot-' + expiryAlertClass(product)" *ngIf="expiryAlertClass(product)"></span>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-name">{{ product.name }}</div>
+              <div class="pcard-meta">{{ product.aisle }}</div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">{{ formatPrice(product.price) }}</span>
+              </div>
+              <div class="pcard-cart-area" (click)="$event.stopPropagation()">
+                <ng-container *ngIf="getCartQty(product) === 0; else stepperSrN">
+                  <button class="pcard-add-btn" type="button" (click)="addToCart(product)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add
+                  </button>
+                </ng-container>
+                <ng-template #stepperSrN>
+                  <div class="pcard-stepper">
+                    <button class="ps-btn" type="button" (click)="decrementCart(product)">
+                      <span *ngIf="getCartQty(product) === 1">🗑️</span>
+                      <span *ngIf="getCartQty(product) > 1">−</span>
+                    </button>
+                    <span class="ps-qty">{{ getCartQty(product) }}</span>
+                    <button class="ps-btn ps-plus" type="button" (click)="addToCart(product)">+</button>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discounted products -->
+      <div class="res-section">
+        <div class="res-section-head">
+          <span class="res-badge res-discount">🏷️ Discounted</span>
+          <span class="res-count">{{ discountedSearchProducts.length }} items</span>
+        </div>
+        <div *ngIf="discountedSearchProducts.length === 0" class="empty-state">
+          <div class="es-emoji">🏷️</div>
+          <div class="es-title">No discounted items</div>
+          <div class="es-sub">Check back tomorrow for new deals</div>
+        </div>
+        <div class="products-grid">
+          <div
+            *ngFor="let product of discountedSearchProducts; index as i"
+            class="pcard pcard-sale"
+            [style.animation-delay]="(i * 0.04) + 's'"
+            (click)="openDetail(product)"
+          >
+            <div class="pcard-img">
+              <span>{{ product.emoji }}</span>
+              <span class="pcard-discount-badge">-{{ product.discount }}%</span>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-name">{{ product.name }}</div>
+              <div class="pcard-meta">{{ product.aisle }}</div>
+              <div class="pcard-price-row">
+                <span class="pcard-price">{{ formatPrice(discountedPrice(product)) }}</span>
+                <span class="pcard-orig">{{ formatPrice(product.price) }}</span>
+              </div>
+              <div class="pcard-cart-area" (click)="$event.stopPropagation()">
+                <ng-container *ngIf="getCartQty(product) === 0; else stepperSrD">
+                  <button class="pcard-add-btn" type="button" (click)="addToCart(product)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add
+                  </button>
+                </ng-container>
+                <ng-template #stepperSrD>
+                  <div class="pcard-stepper">
+                    <button class="ps-btn" type="button" (click)="decrementCart(product)">
+                      <span *ngIf="getCartQty(product) === 1">🗑️</span>
+                      <span *ngIf="getCartQty(product) > 1">−</span>
+                    </button>
+                    <span class="ps-qty">{{ getCartQty(product) }}</span>
+                    <button class="ps-btn ps-plus" type="button" (click)="addToCart(product)">+</button>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- ══ DETAIL PANE ══ -->
+    <ng-container *ngIf="pane === 'detail' && selectedProduct as product">
+      <div class="detail-pane">
+        <button class="detail-back-btn" type="button" (click)="backFromDetail()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+
+        <div class="detail-layout">
+          <!-- LEFT: Image + quick stats -->
+          <div class="detail-left">
+            <div class="detail-img-card">
+              <div class="detail-emoji-wrap">{{ product.emoji }}</div>
+              <div *ngIf="product.discount" class="detail-sale-ribbon">-{{ product.discount }}% OFF</div>
+            </div>
+
+            <div class="detail-loc-card">
+              <div class="dlc-title">📍 Store Location</div>
+              <div class="dlc-grid">
+                <div class="dlc-item"><span class="dlc-icon">🗺️</span><span class="dlc-label">Aisle</span><strong>{{ product.aisle }}</strong></div>
+                <div class="dlc-item"><span class="dlc-icon">📦</span><span class="dlc-label">Shelf</span><strong>{{ product.shelf }}</strong></div>
+                <div class="dlc-item"><span class="dlc-icon">🔢</span><span class="dlc-label">Slot</span><strong>{{ product.slot }}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Info -->
+          <div class="detail-right">
+            <div class="detail-cat-chip">{{ product.emoji }} {{ activeCategoryLabel }}</div>
+            <h1 class="detail-product-name">{{ product.name }}</h1>
+
+            <div class="detail-price-row">
+              <span class="detail-final-price">{{ formatPrice(discountedPrice(product)) }}</span>
+              <span *ngIf="product.discount" class="detail-orig-price">{{ formatPrice(product.price) }}</span>
+              <span *ngIf="product.discount" class="detail-saving-pill">Save {{ formatPrice(product.price - discountedPrice(product)) }}</span>
+            </div>
+
+            <div class="detail-expiry-row">
+              <span class="detail-expiry-label">📅 Expires:</span>
+              <span class="detail-expiry-date">{{ formatExpiry(product.expiry) }}</span>
+              <span class="detail-days-left" [ngClass]="'exp-' + expiryAlertClass(product)">{{ daysUntilExpiry(product.expiry) }} days left</span>
+            </div>
+
+            <div *ngIf="expiryMessage(product)" class="detail-expiry-alert" [ngClass]="expiryAlertClass(product)">
+              ⚠️ {{ expiryMessage(product) }}
+            </div>
+
+            <div class="detail-about-label">About this product</div>
+            <p class="detail-desc">{{ product.desc }}</p>
+
+            <!-- Cart controls -->
+            <div class="detail-cart-controls">
+              <ng-container *ngIf="getCartQty(product) === 0; else detailStepperTpl">
+                <button class="detail-add-btn" type="button" (click)="addToCart(product)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add to Cart
+                </button>
+              </ng-container>
+              <ng-template #detailStepperTpl>
+                <div class="detail-stepper">
+                  <button class="ds-btn" type="button" (click)="decrementCart(product)" [class.ds-remove]="getCartQty(product) === 1">
+                    <span *ngIf="getCartQty(product) === 1">🗑️</span>
+                    <span *ngIf="getCartQty(product) > 1">−</span>
+                  </button>
+                  <span class="ds-qty">{{ getCartQty(product) }}</span>
+                  <button class="ds-btn ds-plus" type="button" (click)="addToCart(product)">+</button>
+                </div>
+              </ng-template>
+              <a class="detail-view-cart" routerLink="/cart">View Cart →</a>
+            </div>
+
+            <!-- Related / Wishlist row -->
+            <div class="detail-action-row">
+              <button class="dar-btn" type="button" (click)="showToastPublic('Added to wishlist! 💛', 'success')">♡ Wishlist</button>
+              <button class="dar-btn" type="button" (click)="showToastPublic('Share link copied! 🔗', 'success')">↗ Share</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+
+  <!-- TOAST -->
+  <div *ngIf="toastMessage" class="toast-popup" [ngClass]="toastType">
+    <span class="toast-icon">{{ toastType === 'success' ? '✓' : '⚠' }}</span>
+    {{ toastMessage }}
+  </div>
+
+  <app-site-footer></app-site-footer>
+</div>

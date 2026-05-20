@@ -1,0 +1,183 @@
+<div #signuproot="" class="angular-page signup-page">
+<!-- ═══ HEADER ═══ -->
+  <app-page-header title="Create Account"></app-page-header>
+
+  <!-- ═══ SPLIT LAYOUT ═══ -->
+  <div class="split-layout">
+
+    <!-- ── LEFT PANEL ── -->
+    <div class="left-panel">
+      <div class="left-content">
+        <div class="left-logo-icon">🛒</div>
+        <div class="left-logo-text">Aisle<em>Wise</em></div>
+        <div class="left-tagline">Smart Convenience, Every Aisle</div>
+
+        <ul class="feature-list">
+          <li class="feature-item">
+            <div class="fi-icon">📦</div>
+            <div class="fi-text">
+              <div class="fi-title">Inventory Management</div>
+              <div class="fi-sub">Track stock levels in real-time, reduce waste and never run out of key items.</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="fi-icon">⏰</div>
+            <div class="fi-text">
+              <div class="fi-title">FIFO Expiry Alerts</div>
+              <div class="fi-sub">Automated alerts ensure older stock moves first, minimising expiry losses.</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="fi-icon">📊</div>
+            <div class="fi-text">
+              <div class="fi-title">Trends &amp; Analytics</div>
+              <div class="fi-sub">Discover bestsellers, seasonal demand shifts and pricing opportunities instantly.</div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="fi-icon">🗺️</div>
+            <div class="fi-text">
+              <div class="fi-title">Aisle Navigation</div>
+              <div class="fi-sub">Customers and staff locate any product on the store map within seconds.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="left-badge">
+          ✦ Trusted by store teams across India
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT PANEL ── -->
+    <div class="right-panel">
+      <div class="form-card">
+          <div class="form-card-header">
+          <div class="form-eyebrow">🛠️ AisleWise Access</div>
+          <div class="form-title">Create your <em>account</em></div>
+          <div class="form-sub">Choose your role. Customer accounts are email OTP verified; staff access remains role-verified.</div>
+        </div>
+
+        <form [formGroup]="signupForm" (ngSubmit)="submit()" novalidate>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="fullname">Full Name <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="fullname" placeholder="e.g. Aryan Sharma" autocomplete="off" formControlName="fullname" [ngClass]="fieldClass('fullname')">
+          </div>
+          <div class="field-err" id="fullnameError" [class.show]="!!errorFor('fullname')">{{ errorFor('fullname') }}</div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="email" placeholder="you&#64;gmail.com" autocomplete="off" formControlName="email" [ngClass]="fieldClass('email')">
+          </div>
+          <div class="field-err" id="emailError" [class.show]="!!errorFor('email')">{{ errorFor('email') }}</div>
+        </div>
+
+        <!-- Role -->
+        <div class="form-group">
+          <label class="form-label" for="role">Role <span class="req">*</span></label>
+          <div class="input-wrap select-wrap">
+            <span class="input-icon">🏷️</span>
+            <select id="role" formControlName="role" [ngClass]="fieldClass('role')">
+              <option value="" disabled="" selected="">Select your role</option>
+              <option value="customer">Customer</option>
+              <option value="manager">Manager</option>
+              <option value="staff">Staff</option>
+            </select>
+          </div>
+          <div class="field-err" id="roleError" [class.show]="!!errorFor('role')">{{ errorFor('role') }}</div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Password <span class="req">*</span></label>
+          <div class="input-wrap pw-wrap">
+            <span class="input-icon">🔒</span>
+            <input [type]="showPassword ? 'text' : 'password'" id="password" placeholder="Aa12345#" autocomplete="new-password" formControlName="password" [ngClass]="fieldClass('password')">
+            <button class="pw-toggle" type="button" title="Show/hide password" (click)="togglePassword('password')">👁️</button>
+          </div>
+          <div class="field-err" id="passwordError" [class.show]="!!errorFor('password')">{{ errorFor('password') }}</div>
+          <div class="pw-rules" id="pwRules" [class.visible]="passwordValue.length > 0 || submitted">
+            <div class="pw-rule" id="ruleUpper" [class.valid]="passwordRules.upper.test(passwordValue)"><span class="rule-dot">✓</span> At least one uppercase letter</div>
+            <div class="pw-rule" id="ruleLower" [class.valid]="passwordRules.lower.test(passwordValue)"><span class="rule-dot">✓</span> At least one lowercase letter</div>
+            <div class="pw-rule" id="ruleNumber" [class.valid]="passwordRules.number.test(passwordValue)"><span class="rule-dot">✓</span> At least one number</div>
+            <div class="pw-rule" id="ruleSpecial" [class.valid]="passwordRules.special.test(passwordValue)"><span class="rule-dot">✓</span> At least one special character</div>
+            <div class="pw-rule" id="ruleLength" [class.valid]="passwordValue.length >= 8"><span class="rule-dot">✓</span> Minimum 8 characters</div>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password <span class="req">*</span></label>
+          <div class="input-wrap pw-wrap">
+            <span class="input-icon">🔒</span>
+            <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" formControlName="confirmPassword" [ngClass]="fieldClass('confirmPassword')">
+            <button class="pw-toggle" type="button" title="Show/hide password" (click)="togglePassword('confirmPassword')">👁️</button>
+          </div>
+          <div class="field-err" id="confirmPasswordError" [class.show]="!!errorFor('confirmPassword')">{{ errorFor('confirmPassword') }}</div>
+        </div>
+
+        <!-- Secret Questions divider -->
+        <ng-container *ngIf="isCustomerRole; else securityQuestions">
+          <div class="form-section-head">
+            <div class="form-section-line"></div>
+            <div class="form-section-label">✉️ Email OTP Verification</div>
+            <div class="form-section-line"></div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6;">For now, customer signup is treated as OTP verified immediately after submit. A real email OTP service can be connected later.</p>
+        </ng-container>
+
+        <ng-template #securityQuestions>
+        <div class="form-section-head">
+          <div class="form-section-line"></div>
+          <div class="form-section-label">🔐 Secret Questions</div>
+          <div class="form-section-line"></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6;">These answers will be used to verify your identity on the forgot-password page.</p>
+
+        <!-- Q1 -->
+        <div class="form-group">
+          <label class="form-label" for="answer1">What is your place of birth? <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">📍</span>
+            <input type="text" id="answer1" placeholder="e.g. Delhi" formControlName="answer1" [ngClass]="fieldClass('answer1')">
+          </div>
+          <div class="field-err" id="answer1Error" [class.show]="!!errorFor('answer1')">{{ errorFor('answer1') }}</div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="form-group">
+          <label class="form-label" for="answer2">What is your favourite movie? <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">🎬</span>
+            <input type="text" id="answer2" placeholder="e.g. Dhurandhar" formControlName="answer2" [ngClass]="fieldClass('answer2')">
+          </div>
+          <div class="field-err" id="answer2Error" [class.show]="!!errorFor('answer2')">{{ errorFor('answer2') }}</div>
+        </div>
+        </ng-template>
+
+        <button class="submit-btn" id="submitBtn" type="submit">
+          Send Request →
+        </button>
+
+        <div class="status-bar" id="statusBar" [class.show]="!!statusText" [class.success]="statusType === 'success'" [class.error-msg]="statusType === 'error'">
+          <span id="statusIcon">{{ statusType === 'success' ? '✓' : '!' }}</span>
+          <span id="statusText">{{ statusText }}</span>
+        </div>
+        </form>
+
+        <p class="login-row">
+          Already have an account? <a href="/#/login">Login</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+<app-site-footer></app-site-footer>
+</div>

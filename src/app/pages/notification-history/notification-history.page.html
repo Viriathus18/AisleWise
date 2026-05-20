@@ -1,0 +1,73 @@
+<div #notificationhistoryroot="" class="angular-page notification-history-page">
+<!-- TOP BAR -->
+  <nav class="topbar">
+    <div class="topbar-left">
+      <a class="logo-mark" href="/#/home">
+        <div class="logo-icon">🛒</div>
+        <span class="logo-text">Aisle<span>Wise</span></span>
+      </a>
+      <div class="topbar-divider"></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-back">
+        <span class="arrow">←</span> Back
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- HEADER -->
+    <header class="page-header">
+      <div class="page-title">
+        Notification <em>History</em>
+        <span id="subtitle">Loading…</span>
+      </div>
+      <div class="unread-pill" id="unread-pill">— unread</div>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="unread">Unread</button>
+      <button class="filter-btn" data-filter="stock">Low Stock</button>
+      <button class="filter-btn" data-filter="expiry">Expiry</button>
+      <button class="filter-btn" data-filter="restock">Restock</button>
+      <div class="search-wrap" id="searchWrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search alerts…" maxlength="80">
+        <div class="validation-msg" id="searchError">Min 2 characters to search</div>
+      </div>
+    </div>
+    
+
+    <!-- BULK ACTION BAR -->
+    <div class="bulk-bar" id="bulkBar">
+      <span id="bulkCount">0 alerts</span>
+      <div class="bulk-actions">
+        <button class="bulk-btn all-read">Mark all read</button>
+        
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="notif-list" id="notifList"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState">
+      <div class="icon">🏪</div>
+      <p>No alerts found — your store is all clear!</p>
+    </div>
+    
+
+
+
+
+  </main>
+  
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+</div>
+

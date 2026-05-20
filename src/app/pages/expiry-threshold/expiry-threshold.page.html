@@ -1,0 +1,186 @@
+<div class="angular-page expiry-threshold-page">
+  <app-site-header title="Set Expiry Threshold" [showCart]="false"></app-site-header>
+
+  <main class="main-wrap">
+    <section class="page-hero">
+      <div class="hero-icon-wrap">⏰</div>
+      <div class="hero-text">
+        <div class="hero-eyebrow">Expiry Management</div>
+        <div class="hero-title">Set Expiry Threshold</div>
+        <div class="hero-sub">Configure alert timing and discount ranges using the expiry threshold backend API.</div>
+      </div>
+    </section>
+
+    <form class="card" (ngSubmit)="saveThreshold()" novalidate>
+      <div class="card-body">
+        <div class="card-title">
+          <div class="card-title-dot"></div>
+          Product Details
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label">Product Batch No <span class="required">*</span></label>
+            <div class="field-hint">Unique batch identifier sent as batchId</div>
+            <input class="field-input" name="batchId" type="text" placeholder="BCH-0012345" autocomplete="off" [(ngModel)]="form.batchId" [class.invalid]="submitted && !form.batchId.trim()">
+            <div class="error-msg" [class.show]="submitted && !form.batchId.trim()">Batch number is required.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Product Name <span class="required">*</span></label>
+            <div class="field-hint">Used for display context; backend stores the batch threshold</div>
+            <div class="select-wrap">
+              <select class="field-select" name="productId" [(ngModel)]="form.productId" (ngModelChange)="onProductChange()" [class.invalid]="submitted && !form.productId">
+                <option value="">Select a product</option>
+                <option *ngFor="let product of products" [value]="product.id">{{ product.emoji }} {{ product.name }}</option>
+              </select>
+            </div>
+            <div class="error-msg" [class.show]="submitted && !form.productId">Please select a product name.</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field field-full">
+            <label class="field-label">Product Description</label>
+            <div class="field-hint">Auto-filled when a product is selected</div>
+            <input class="field-input" type="text" readonly [value]="productDescription" placeholder="Auto-filled when product is selected...">
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label class="field-label">Category</label>
+            <div class="field-hint">Auto-detected from selected product</div>
+            <div class="select-wrap">
+              <select class="field-select" name="category" [(ngModel)]="form.category">
+                <option value="">Select category</option>
+                <option *ngFor="let category of categories" [value]="category.id">{{ category.emoji }} {{ category.label }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Current Shelf Life <span class="required">*</span></label>
+            <div class="field-hint">Used to validate the threshold on this page</div>
+            <div class="input-suffix" [class.invalid]="submitted && (!form.shelfLife || form.shelfLife < 1)">
+              <input name="shelfLife" type="number" placeholder="e.g. 14" min="1" max="3650" [(ngModel)]="form.shelfLife">
+              <span class="suffix-label">days</span>
+            </div>
+            <div class="error-msg" [class.show]="submitted && (!form.shelfLife || form.shelfLife < 1)">Enter a valid shelf life.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Expiry Threshold <span class="required">*</span></label>
+            <div class="field-hint">Sent as thresholdDays</div>
+            <div class="stepper-wrap">
+              <div class="stepper" [class.invalid]="submitted && isThresholdInvalid">
+                <button class="stepper-btn" type="button" [disabled]="form.thresholdDays <= 1" (click)="changeThreshold(-1)">−</button>
+                <div class="stepper-val">{{ form.thresholdDays }}</div>
+                <button class="stepper-btn" type="button" [disabled]="form.thresholdDays >= 999" (click)="changeThreshold(1)">+</button>
+                <span class="stepper-unit">days</span>
+              </div>
+            </div>
+            <div class="error-msg" [class.show]="submitted && isThresholdInvalid">Threshold must be less than shelf life.</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label">Base Discount % <span class="required">*</span></label>
+            <div class="field-hint">Sent as baseDiscountPercent</div>
+            <input class="field-input" name="baseDiscountPercent" type="number" min="0" max="100" placeholder="e.g. 10" [(ngModel)]="form.baseDiscountPercent" [class.invalid]="submitted && (form.baseDiscountPercent === null || form.baseDiscountPercent < 0 || form.baseDiscountPercent > 100)">
+          </div>
+
+          <div class="field">
+            <label class="field-label">Max Discount % <span class="required">*</span></label>
+            <div class="field-hint">Must be greater than or equal to base discount</div>
+            <input class="field-input" name="maxDiscountPercent" type="number" min="0" max="100" placeholder="e.g. 30" [(ngModel)]="form.maxDiscountPercent" [class.invalid]="submitted && (form.maxDiscountPercent === null || form.maxDiscountPercent < 0 || form.maxDiscountPercent > 100 || (form.baseDiscountPercent !== null && form.maxDiscountPercent < form.baseDiscountPercent))">
+            <div class="error-msg" [class.show]="submitted && form.baseDiscountPercent !== null && form.maxDiscountPercent !== null && form.maxDiscountPercent < form.baseDiscountPercent">Max discount must be at least the base discount.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn btn-cancel" type="button" (click)="resetForm()">Cancel</button>
+        <button class="btn btn-save" type="submit" [disabled]="loading">Save Threshold</button>
+      </div>
+    </form>
+
+    <section class="card">
+      <div class="card-body">
+        <div class="card-title">
+          <div class="card-title-dot"></div>
+          Saved Thresholds
+        </div>
+
+        <div class="threshold-toolbar">
+          <button class="clear-btn" type="button" (click)="loadThresholds()">Load all</button>
+          <label class="near-expiry-control">
+            Near expiry days
+            <input type="number" min="1" max="999" [(ngModel)]="nearExpiryDays">
+          </label>
+          <button class="clear-btn" type="button" (click)="loadNearExpiry()">Filter near expiry</button>
+        </div>
+
+        <div class="toast inline-status" *ngIf="statusMessage" [ngClass]="statusType">{{ statusMessage }}</div>
+
+        <div class="history-wrap">
+          <table class="history-table" *ngIf="thresholds.length; else emptyThresholds">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Batch</th>
+                <th>Threshold</th>
+                <th>Base Discount</th>
+                <th>Max Discount</th>
+                <th>Saved</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let record of thresholds">
+                <td>
+                  <strong>{{ productMeta(record)?.productName || 'Backend record' }}</strong>
+                  <div class="table-muted">{{ categoryLabel(productMeta(record)?.category) }}</div>
+                </td>
+                <td class="table-muted">{{ record.batchId }}</td>
+                <td><span class="badge badge-ok">{{ record.thresholdDays }}d</span></td>
+                <td>{{ record.baseDiscountPercent }}%</td>
+                <td>{{ record.maxDiscountPercent }}%</td>
+                <td class="table-muted">{{ productMeta(record)?.savedAt || 'From API' }}</td>
+                <td><button class="clear-btn danger" type="button" (click)="deleteThreshold(record)">Delete</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <ng-template #emptyThresholds>
+            <div class="empty-state">
+              <div class="empty-state-icon">⏳</div>
+              <div>No thresholds found. Fill the form above and click Save Threshold.</div>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="table-footer">
+          <span class="table-count">{{ thresholdCount }}</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay show" *ngIf="modalRecord" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-icon">✅</div>
+      <div class="modal-title">Threshold Saved</div>
+      <div class="modal-sub">Batch {{ modalRecord.batchId }} is configured for expiry alerts.</div>
+      <div class="modal-details">
+        <div class="modal-row"><span class="modal-row-label">Threshold</span><span class="modal-row-val">{{ modalRecord.thresholdDays }} days</span></div>
+        <div class="modal-row"><span class="modal-row-label">Base Discount</span><span class="modal-row-val">{{ modalRecord.baseDiscountPercent }}%</span></div>
+        <div class="modal-row"><span class="modal-row-label">Max Discount</span><span class="modal-row-val">{{ modalRecord.maxDiscountPercent }}%</span></div>
+      </div>
+      <button class="modal-close" type="button" (click)="closeModal()">Got it →</button>
+    </div>
+  </div>
+
+  <app-site-footer></app-site-footer>
+</div>
